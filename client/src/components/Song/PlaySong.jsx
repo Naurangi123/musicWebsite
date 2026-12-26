@@ -15,7 +15,7 @@ import {
 } from "react-icons/fa";
 import { PiPlaylistFill } from "react-icons/pi";
 import Loading from "../../layouts/Loading";
-import { apiUrl } from "../../services/api";
+import { apiUrl, mediaUrl } from "../../services/api";
 import FlyingIcons from "../FlyingIcons";
 import "../../styles/custom.css";
 import axios from "axios";
@@ -357,7 +357,7 @@ export default function SongDetail() {
           />
           <h2 className="mt-6 text-3xl font-bold text-center">{song.title}</h2>
 
-          <audio ref={audioRef} src={`http://localhost:8000${song.audio}`} preload="metadata" />
+          <audio ref={audioRef} src={mediaUrl(song.audio)} preload="metadata" />
 
           <div className="w-full mt-6">
             <div className="flex justify-between text-sm font-mono mb-1">

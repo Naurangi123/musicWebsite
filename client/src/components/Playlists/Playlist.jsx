@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import Loading from '../../layouts/Loading';
-import { apiUrl } from '../../services/api';
+import { apiUrl, mediaUrl } from '../../services/api';
 import { TbPlayerTrackPrevFilled, TbPlayerTrackNextFilled } from "react-icons/tb";
 import { FaPlay, FaPause, FaTrash, FaArrowLeft } from "react-icons/fa";
 import { useEffect, useState, useRef } from 'react';
@@ -254,7 +254,7 @@ export default function Playlist() {
           <p className="text-indigo-300 truncate">{currentSong.artist?.name}</p>
           <audio
             ref={audioRef}
-            src={`http://localhost:8000${currentSong.audio}`}
+            src={mediaUrl(currentSong.audio)}
             onEnded={handleNext}
             preload="auto"
           />

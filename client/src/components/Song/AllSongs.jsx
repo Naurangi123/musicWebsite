@@ -199,7 +199,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { TbPlayerTrackPrevFilled, TbPlayerTrackNextFilled } from "react-icons/tb";
 import { FaPlay, FaPause, FaMusic } from "react-icons/fa";
-import { apiUrl } from '../../services/api';
+import { apiUrl, mediaUrl } from '../../services/api';
 import Loading from '../../layouts/Loading';
 import { Navigate } from 'react-router-dom';
 import axios from 'axios';
@@ -467,7 +467,7 @@ export default function AllSongs() {
         {/* Audio element */}
         <audio
           ref={audioPlayer}
-          src={`http://localhost:8000${song.audio}`}
+          src={mediaUrl(song.audio)}
           onTimeUpdate={onTimeUpdate}
           onEnded={onEnded}
           autoPlay={isPlaying}

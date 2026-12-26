@@ -53,9 +53,3 @@ class UserProfileUpdateSerializer(serializers.ModelSerializer):
         fields = ['user_picture', 'bio', 'phone_number']
         read_only_fields=['username', 'playlists']
     
-    def update(self, instance, validated_data):
-        instance.profile_picture = validated_data.get('user_picture', instance.profile_picture)
-        instance.bio = validated_data.get('bio', instance.bio)
-        instance.phone_number = validated_data.get('phone_number', instance.phone_number)
-        instance.save()
-        return instance

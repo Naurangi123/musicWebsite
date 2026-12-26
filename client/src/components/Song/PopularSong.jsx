@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import api from "../../services/api";
+import api, { mediaUrl } from "../../services/api";
 import {
   FaPlay,
   FaPause,
@@ -198,7 +198,7 @@ export default function PopularSong() {
             >
               <div className="relative overflow-hidden rounded-t-xl select-none">
                 <img
-                  src={song.album_cover_url || `http://localhost:8000${song.album_cover_url || ""}`}
+                  src={mediaUrl(song.album_cover_url)}
                   alt={`${song.name} album cover`}
                   className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
@@ -466,7 +466,7 @@ export default function PopularSong() {
               </div>
               <audio
                 ref={(el) => (audioRefs.current[index] = el)}
-                src={`http://localhost:8000${song.audio_file}`}
+                src={mediaUrl(song.audio_file)}
                 onEnded={onEnded}
                 onTimeUpdate={() => onTimeUpdate(index)}
                 preload="none"

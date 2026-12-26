@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { getLikedSongs, getUserPlaylists } from '../services/apiServices'
 import { useNavigate } from 'react-router-dom'
+import { mediaUrl } from '../services/api'
 
 export default function Library() {
     const [likedSongs, setLikedSongs] = useState([])
@@ -72,7 +73,7 @@ export default function Library() {
                                 className="bg-zinc-800 p-4 rounded-lg hover:bg-zinc-700 cursor-pointer"
                             >
                                 <img
-                                    src={`http://localhost:8000${playlist.cover_image}`}
+                                    src={mediaUrl(playlist.cover_image)}
                                     alt={playlist.name}
                                     className="w-full h-32 object-cover rounded mb-2"
                                 />

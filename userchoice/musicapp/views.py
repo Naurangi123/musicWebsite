@@ -1,4 +1,5 @@
 from django.http import Http404
+from django.shortcuts import get_object_or_404
 import requests
 from mutagen import File
 import os
@@ -131,48 +132,7 @@ class SongCreateAPIView(generics.CreateAPIView):
     permission_classes = [IsAuthenticated]
     
     def perform_create(self, serializer):
-        # Save the song instance with the user info
-        song_instance = serializer.save(user=self.request.user)
-
-        # Get the audio file from the request
-        audio_file = self.request.FILES.get('audio')
-
-        # Initialize duration as "00:00:00" by default
-        duration_formatted = "00:00:00"
-
-        if audio_file:
-            try:
-                # Save the uploaded audio file to a temporary location
-                with tempfile.NamedTemporaryFile(delete=False) as temp_audio_file:
-                    for chunk in audio_file.chunks():
-                        temp_audio_file.write(chunk)
-                    temp_audio_file_path = temp_audio_file.name
-
-                # Try using mediainfo to get the audio duration
-                audio_info = mediainfo(temp_audio_file_path)
-                if 'duration' in audio_info:
-                    duration_seconds = float(audio_info['duration'])
-                    duration_formatted = self.format_duration(duration_seconds)
-                else:
-                    print("Mediainfo could not retrieve the duration.")
-                    duration_formatted = "00:00:00"
-
-                # Save the calculated duration to the Song model and persist it
-                song_instance.audio_duration = duration_formatted
-                song_instance.save()  # This ensures the audio_duration is saved permanently in the database
-
-                # Clean up the temporary file
-                os.remove(temp_audio_file_path)
-
-            except Exception as e:
-                print(f"Error retrieving duration: {e}")
-                duration_formatted = "00:00:00"
-
-        # Serialize the song instance and add the audio duration
-        song_data = SongSerializer(song_instance).data
-        song_data['audio_duration'] = song_instance.audio_duration  # Ensure the updated field is included in the response
-
-        return Response(song_data)
+        serializer.save(user=self.request.user)
 
 class SongAPIView(APIView):
     parser_classes = [MultiPartParser, FileUploadParser]
@@ -218,9 +178,11 @@ class SongAPIView(APIView):
         song = Song.objects.filter(id=song_id).first()
         if not song:
             raise NotFound("Song not found.")
+        if song.user != request.user:
+            raise PermissionDenied("You can only modify your own songs.")
         serializer = SongSerializer(song, data=request.data, partial=True)
         if serializer.is_valid():
-            serializer.save(modified_by=request.user)
+            serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -228,6 +190,8 @@ class SongAPIView(APIView):
         song = Song.objects.filter(id=song_id).first()
         if not song:
             raise NotFound("Song not found.")
+        if song.user != request.user:
+            raise PermissionDenied("You can only delete your own songs.")
         song.delete()
         return Response({"detail": "Song deleted successfully."}, status=status.HTTP_204_NO_CONTENT)
 
@@ -246,21 +210,6 @@ class PlaylistListAPIView(generics.ListAPIView):
         return Response(serialized_playlists.data)
 
         
-class PlaylistCreateAPIView(generics.CreateAPIView):
-    serializer_class = PlaylistSerializer
-    permission_classes = [IsAuthenticated]
-    authentication_classes=[TokenAuthentication]
-    
-    def perform_create(self, serializer):
-        playlist = serializer.save(user=self.request.user)
-        song_ids = self.request.data.get('songs_id')
-        if song_ids:
-            songs = Song.objects.filter(id__in=song_ids)
-            if songs.count() != len(song_ids):
-                return Response({"detail": "Some of the provided songs were not found."}, status=status.HTTP_400_BAD_REQUEST)
-            playlist.songs.set(songs)
-        return playlist
-
 class PlaylistCreateAPIView(generics.CreateAPIView):
     serializer_class = PlaylistSerializer
     permission_classes = [IsAuthenticated]
@@ -318,6 +267,9 @@ class PlaylistDeleteAPIView(generics.DestroyAPIView):
     permission_classes = [IsAuthenticated]
     authentication_classes=[TokenAuthentication]
     queryset = Playlist.objects.all()
+
+    def get_queryset(self):
+        return Playlist.objects.filter(user=self.request.user)
     
     def perform_destroy(self, instance):
         instance.delete()
@@ -331,9 +283,9 @@ class PlaylistDestroyAPIView(generics.RetrieveDestroyAPIView):
     queryset = Playlist.objects.all()
     
     def get_object(self):
-        playlist = Playlist.objects.get(id=self.kwargs['playlist_id'])
+        playlist = get_object_or_404(Playlist, id=self.kwargs['playlist_id'], user=self.request.user)
 
-        song = Song.objects.get(id=self.kwargs['song_id'])
+        song = get_object_or_404(Song, id=self.kwargs['song_id'])
         if song not in playlist.songs.all():
             raise ValidationError("Song not found in the playlist.")
 
@@ -354,7 +306,8 @@ class AlbumAPIView(APIView):
     def get_permissions(self):
         if self.request.method == 'GET':
             return [AllowAny()]
-        return [IsAuthenticated()]
+        from rest_framework.permissions import IsAdminUser
+        return [IsAdminUser()]
 
     def get(self, request, album_id=None):
         if album_id is None:
@@ -381,7 +334,7 @@ class AlbumAPIView(APIView):
             raise NotFound("Album not found.")
         serializer = AlbumSerializer(album, data=request.data, partial=True)
         if serializer.is_valid():
-            serializer.save(modified_by=request.user)  # Ensure 'modified_by' is in your model
+            serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -544,7 +497,8 @@ class SubscriptionListCreateAPIView(generics.ListCreateAPIView):
 class SubscriptionRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = SubscriptionSerializer
     permission_classes = [IsAuthenticated]
-    queryset = Subscription.objects.all()
+    def get_queryset(self):
+        return Subscription.objects.filter(user=self.request.user)
 
 
 # Playlist Collaborator Views
@@ -553,16 +507,25 @@ class PlaylistCollaboratorListCreateAPIView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return PlaylistCollaborator.objects.filter(user=self.request.user)
+        return PlaylistCollaborator.objects.filter(playlist__user=self.request.user)
 
     def perform_create(self, serializer):
+        if serializer.validated_data['playlist'].user != self.request.user:
+            raise PermissionDenied("Only the playlist owner can manage collaborators.")
         serializer.save(user=self.request.user)
 
 
 class PlaylistCollaboratorRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = PlaylistCollaboratorSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
-    queryset = PlaylistCollaborator.objects.all()
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return PlaylistCollaborator.objects.filter(playlist__user=self.request.user)
+
+    def perform_update(self, serializer):
+        if serializer.validated_data.get('playlist', serializer.instance.playlist).user != self.request.user:
+            raise PermissionDenied("Only the playlist owner can manage collaborators.")
+        serializer.save()
 
 # Audio Files View
 class AudioFiles(APIView):

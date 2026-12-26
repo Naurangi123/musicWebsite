@@ -1,5 +1,6 @@
 import axios from "axios";
 export const apiUrl = process.env.REACT_APP_API_URL ||'http://localhost:8000';
+export const mediaUrl = (path) => path ? new URL(path, `${apiUrl}/`).href : '';
 
 
 const axiosInstance = axios.create({

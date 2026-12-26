@@ -10,6 +10,7 @@ import {
 } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { recentPlayed, featuredPlaylist, getTopAlbum } from '../services/apiServices';
+import { mediaUrl } from '../services/api';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -114,7 +115,7 @@ export default function HomePage() {
             .map((item) => (
               <Card
                 key={item.id}
-                image={`http://localhost:8000${item.cover_image}`}
+                image={mediaUrl(item.cover_image)}
                 title={item.title}
                 gradient="bg-gradient-to-br from-fuchsia-600 to-violet-900"
               />
