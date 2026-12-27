@@ -1,36 +1,89 @@
-import Navbar from './Navbar';
-import { Outlet, NavLink } from 'react-router-dom';
-import { Home, Search, Music2, Library, UserRound, ListMusic, LogOut, Settings } from 'lucide-react';
-
+import Navbar from "./Navbar";
+import { Outlet, NavLink, Link } from "react-router-dom";
+import {
+  Compass,
+  Search,
+  Music2,
+  Library,
+  Disc3,
+  Mic2,
+  ListMusic,
+  LogOut,
+  Settings,
+  AudioLines,
+  Plus,
+} from "lucide-react";
+import { usePlayer } from "../context/PlayerContext";
 const items = [
-  { label: 'Home', icon: Home, path: '/' },
-  { label: 'Search', icon: Search, path: '/search' },
-  { label: 'Playlists', icon: ListMusic, path: '/playlists' },
-  { label: 'Library', icon: Library, path: '/library' },
-  { label: 'Profile', icon: UserRound, path: '/profile' },
-  { label: 'Settings', icon: Settings, path: '/setting' },
+  ["Discover", Compass, "/"],
+  ["Search", Search, "/search"],
+  ["Songs", Music2, "/songs"],
+  ["Albums", Disc3, "/albums"],
+  ["Artists", Mic2, "/artists"],
+  ["Library", Library, "/library"],
+  ["Playlists", ListMusic, "/playlists"],
+  ["Settings", Settings, "/setting"],
 ];
-
 export default function Sidebar({ isAuthenticated, handleLogout }) {
+  const { close } = usePlayer();
   return (
     <div className="app-shell">
       <aside className="app-sidebar">
-        <NavLink to="/" className="app-brand" aria-label="Musicify home">
-          <span className="app-brand-mark"><Music2 size={21} /></span>
-          <span>musicify<span className="app-brand-dot">.</span></span>
-        </NavLink>
-        <p className="app-nav-label">YOUR MUSIC</p>
+        <Link to="/" className="app-brand">
+          <AudioLines size={32} strokeWidth={3} />
+          Musicify
+        </Link>
         <nav className="app-nav" aria-label="Main navigation">
-          {items.map(({ label, icon: Icon, path }) => (
-            <NavLink key={path} to={path} end={path === '/'} className={({ isActive }) => `app-nav-link${isActive ? ' is-active' : ''}`}>
-              <Icon size={20} aria-hidden="true" /><span>{label}</span>
-            </NavLink>
+          {items.map(([label, Icon, path], i) => (
+            <div key={path} className={"navItem nav" + i}>
+              {i === 0 && <p className="app-nav-label">Browse</p>}
+              {i === 5 && <p className="app-nav-label">Your music</p>}
+              <NavLink className="app-nav-link" to={path}>
+                <Icon size={19} />
+                {label}
+              </NavLink>
+            </div>
           ))}
         </nav>
-        {isAuthenticated && <button className="app-logout" onClick={handleLogout}><LogOut size={18} /> <span>Sign out</span></button>}
-        <div className="app-sidebar-note"><span>YOUR SOUND, YOUR SPACE</span><p>Find something worth replaying.</p></div>
+        <Link to="/createplaylist" className="createMix">
+          <Plus size={18} />
+          New playlist
+        </Link>
+        {isAuthenticated && (
+          <button
+            className="app-logout"
+            onClick={() => {
+              close();
+              handleLogout();
+            }}
+          >
+            <LogOut size={18} />
+            Sign out
+          </button>
+        )}
       </aside>
-      <main className="app-content" id="main-content"><Navbar isAuthenticated={isAuthenticated}/><Outlet /><footer className="links"><NavLink to="/about">About</NavLink><NavLink to="/services">Services</NavLink>{!isAuthenticated && <NavLink to="/register">Create account</NavLink>}</footer></main>
+      <main className="app-content" id="main-content">
+        <Navbar isAuthenticated={isAuthenticated} />
+        <Outlet />
+        <footer className="links">
+          <Link to="/albums">Albums</Link>
+          <Link to="/artists">Artists</Link>
+          {isAuthenticated && (
+            <button
+              onClick={() => {
+                close();
+                handleLogout();
+              }}
+            >
+              Sign out
+            </button>
+          )}
+          <Link to="/about">About</Link>
+          <Link to="/services">Services</Link>
+          <Link to="/setting">Settings</Link>
+          {!isAuthenticated && <Link to="/register">Create account</Link>}
+        </footer>
+      </main>
     </div>
   );
 }

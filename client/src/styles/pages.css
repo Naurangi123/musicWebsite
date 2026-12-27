@@ -1,0 +1,447 @@
+.routePage {
+  min-width: 0;
+  animation: arrive 0.23s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-title,
+.subTitle,
+.actions,
+.backLink,
+.secondaryAction,
+.addTrack,
+.quietBox,
+.loadingMusic,
+.switchLine,
+.editor .actions,
+.actionGrid > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.page-title,
+.actions {
+  flex-wrap: wrap;
+}
+.page-title {
+  justify-content: space-between;
+  margin: 24px 0 32px;
+}
+.page-title small,
+.infoHero small {
+  display: block;
+  color: var(--link);
+  letter-spacing: 0.15em;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+#root .page-title h1,
+.infoHero h1,
+.auth-panel h1 {
+  font-size: clamp(33px, 4vw, 62px);
+  font-weight: 740;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+.page-title .solid,
+.actions .solid,
+.secondaryAction,
+.addTrack .solid,
+.auth-panel .solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 14px;
+  min-height: 44px;
+  text-align: center;
+}
+.secondaryAction {
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 44px;
+  padding: 10px 17px;
+}
+.secondaryAction svg,
+.backLink svg,
+.actions svg {
+  width: 18px;
+  height: 18px;
+}
+.backLink,
+.quietBox,
+.loadingMusic {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.backLink {
+  width: fit-content;
+  padding-block: 10px;
+  margin: 4px 0 18px;
+}
+.backLink:hover,
+.actions a:not(.solid):hover,
+.editor a,
+.secondaryAction[aria-pressed="true"],
+.quietBox button {
+  color: var(--link);
+}
+.quietBox,
+.loadingMusic {
+  justify-content: center;
+  padding: 48px 20px;
+  border-radius: 18px;
+  background: var(--panel);
+}
+.loadingMusic {
+  min-height: 100dvh;
+}
+.subTitle {
+  font-size: 24px;
+  font-weight: 680;
+  margin: 32px 0 16px;
+}
+.subTitle svg,
+.loadingMusic svg,
+.actionGrid svg {
+  color: var(--link);
+}
+.collectionGrid,
+.actionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(185px, 100%), 1fr));
+  gap: 30px 20px;
+}
+.collectionGrid > .tile {
+  border-radius: 15px;
+  overflow: hidden;
+}
+.collectionGrid .art {
+  transition: filter 0.2s;
+}
+.collectionGrid a:hover .art {
+  filter: brightness(0.82);
+  transform: none;
+}
+.filterField {
+  width: min(420px, 100%);
+  margin-bottom: 24px;
+}
+.collectionHero,
+.editor,
+.actionGrid > a,
+.discussion {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 44px);
+}
+.collectionHero {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 46px);
+  margin: 12px 0 26px;
+  background: linear-gradient(125deg, var(--tint), var(--panel) 65%);
+}
+.collectionHero > div,
+.page-title > div,
+.actions > *,
+.addTrack select {
+  min-width: 0;
+}
+.collectionHero > .art,
+.avatar {
+  flex: none;
+  width: clamp(140px, 19vw, 264px);
+  aspect-ratio: 1;
+  box-shadow: 0 10px 32px #0003;
+}
+.portrait .art,
+.avatar {
+  border-radius: 50%;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  background: var(--raised);
+  color: var(--link);
+}
+.avatar svg {
+  width: 48%;
+  height: auto;
+  stroke-width: 1.2;
+}
+.collectionHero .page-title {
+  margin: 0 0 12px;
+}
+#root .collectionHero h1 {
+  font-size: clamp(25px, 3vw, 48px);
+}
+.collectionHero p,
+.collectionHero div > a:not(.solid, .secondaryAction),
+.actionGrid small,
+.discussion article p,
+.auth-panel p {
+  color: var(--quiet);
+  line-height: 1.6;
+}
+.collectionHero .actions,
+.discussion article {
+  margin-top: 22px;
+}
+.discussion article {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.addTrack {
+  margin: 20px 0;
+}
+.addTrack input,
+.addTrack select {
+  flex: 1;
+  min-width: 0;
+}
+.editor,
+.formPage,
+.discussion {
+  width: 100%;
+  max-width: 780px;
+}
+.editor {
+  display: grid;
+  gap: 22px;
+  margin: 0 0 24px;
+  min-width: 0;
+}
+.editor label,
+.auth-panel label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+#root .editor :is(input:not([type="checkbox"]), textarea, select),
+#root .addTrack :is(input, select),
+#root .auth-panel input {
+  width: 100%;
+  background: var(--paper);
+  font-weight: 400;
+  min-width: 0;
+}
+.editor input::file-selector-button {
+  background: var(--raised);
+  color: var(--ink);
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.editor .switchLine {
+  display: flex;
+  min-height: 44px;
+}
+.switchLine input {
+  appearance: none;
+  cursor: pointer;
+  width: 46px;
+  height: 26px;
+  margin-left: auto;
+  background: var(--quiet);
+  border-radius: 26px;
+  padding: 3px;
+}
+.switchLine input:before {
+  content: "";
+  display: block;
+  background: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  transition: transform 0.18s;
+}
+.switchLine input:checked {
+  background: var(--lime);
+}
+.switchLine input:checked:before {
+  transform: translateX(20px);
+}
+.infoHero {
+  background:
+    linear-gradient(90deg, #101010, #15151580),
+    url("./feature.webp") center 40% / cover;
+  padding: clamp(30px, 6vw, 100px) 5%;
+  border-radius: 22px;
+  color: #fff;
+  margin-bottom: 26px;
+}
+.infoHero small {
+  color: var(--lime);
+}
+.infoHero p {
+  margin-top: 18px;
+  max-width: 44ch;
+  line-height: 1.65;
+}
+.actionGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+.actionGrid > a {
+  align-items: start;
+  flex-direction: column;
+  gap: 7px;
+  padding: 25px;
+  transition: border-color 0.2s;
+}
+.actionGrid > a:hover {
+  border-color: var(--link);
+}
+.actionGrid b {
+  font-size: 19px;
+  margin-top: 15px;
+}
+.actionGrid small {
+  font-size: 14px;
+}
+.auth-screen {
+  padding-bottom: calc(32px + var(--dock, 0px));
+}
+.auth-panel h1 {
+  font-size: 32px;
+}
+.auth-panel p {
+  margin-block: 16px;
+}
+.auth-panel label input {
+  margin: 0;
+}
+.auth-panel a:not(.solid) {
+  color: var(--link);
+}
+.auth-panel .wordmark {
+  font-size: 28px;
+}
+#root .auth-panel button {
+  border-radius: 50px;
+}
+.app-content > .links {
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .collectionGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .collectionHero {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 640px) {
+  .collectionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+  .collectionHero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .collectionHero .page-title,
+  .collectionHero .actions {
+    justify-content: center;
+  }
+  .collectionHero > .art,
+  .avatar {
+    width: min(55vw, 195px);
+  }
+  .collectionHero > div {
+    max-width: 100%;
+  }
+  .page-title {
+    margin: 12px 0 24px;
+  }
+  .actions,
+  .addTrack {
+    gap: 8px;
+  }
+  .secondaryAction,
+  .actions .solid,
+  .addTrack .solid,
+  .page-title .solid {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .editor,
+  .discussion {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .editor {
+    gap: 17px;
+  }
+  .backLink {
+    margin-bottom: 10px;
+  }
+  .app-content > .links {
+    gap: 10px 16px;
+  }
+}
+@media (max-width: 360px) {
+  .addTrack {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+@media (min-width: 768px) {
+  .links button,
+  .links a[href="/albums"],
+  .links a[href="/artists"],
+  .links a[href="/setting"] {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .topline > button {
+    display: flex;
+  }
+  .topline form svg {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  #root .topline form input[type="search"] {
+    font-size: 16px;
+  }
+  .navItem .app-nav-link {
+    min-height: 48px;
+  }
+}
+@media (max-width: 440px) {
+  .sectionTitle {
+    flex-wrap: wrap;
+  }
+  .sectionTitle h2 {
+    min-width: 0;
+  }
+  .addTrack select {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routePage {
+    animation: none;
+  }
+}

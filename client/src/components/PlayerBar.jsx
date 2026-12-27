@@ -1,42 +1,95 @@
-import { usePlayer } from "../context/PlayerContext";
-import { Pause, Play, Volume2 } from "lucide-react";
-
-import useDock from '../layouts/useDock';
-
+import { useEffect, useState } from "react";
+import {
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+  SkipForward,
+  SkipBack,
+  X,
+} from "lucide-react";
+import { usePlayer, artistOf } from "../context/PlayerContext";
+import useDock from "../layouts/useDock";
+import Artwork from "./Artwork";
+function clock(t) {
+  return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+}
 export default function PlayerBar() {
-  const dockRef = useDock();
-  const { currentTrack, isPlaying, togglePlay, volume, setVolume } = usePlayer();
-
-  if (!currentTrack) return null;
-
+  const {
+    audio,
+    currentTrack: t,
+    isPlaying,
+    togglePlay,
+    step,
+    volume,
+    setVolume,
+    close,
+    error,
+  } = usePlayer();
+  const dock = useDock(),
+    [pos, set] = useState([0, 0]);
+  useEffect(() => {
+    const a = audio.current;
+    const tick = () =>
+      set([a.currentTime || 0, Number.isFinite(a.duration) ? a.duration : 0]);
+    const events = ["timeupdate", "durationchange", "emptied"];
+    events.forEach((e) => a.addEventListener(e, tick));
+    return () => events.forEach((e) => a.removeEventListener(e, tick));
+  }, [audio]);
+  if (!t) return null;
   return (
-    <div ref={dockRef} className="transport fixed bottom-0 left-0 right-0 bg-background border-t px-6 py-3 flex justify-between items-center z-50">
-      <div className="flex items-center gap-3">
-        <img src={currentTrack.coverImage} alt="cover" className="w-12 h-12 rounded" />
-        <div>
-          <p className="text-sm font-medium">{currentTrack.title}</p>
-          <p className="text-xs text-muted-foreground">{currentTrack.artist}</p>
-        </div>
+    <section aria-label="Now playing" ref={dock} className="deck">
+      <Artwork track={t} />
+      <div className="meta">
+        <b>{t.title}</b>
+        <small role="status">{error || artistOf(t)}</small>
       </div>
-
-      <div className="flex items-center gap-4">
-        <button aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay}>
-          {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6" />}
-        </button>
-      </div>
-
-      <div className="flex items-center gap-2">
-        <Volume2 className="w-4 h-4" />
+      <button aria-label="Previous" onClick={() => step(-1)}>
+        <SkipBack />
+      </button>
+      <button
+        className="roundPlay"
+        aria-label={isPlaying ? "Pause" : "Play"}
+        onClick={togglePlay}
+      >
+        {isPlaying ? <Pause /> : <Play />}
+      </button>
+      <button aria-label="Next" onClick={() => step(1)}>
+        <SkipForward />
+      </button>
+      <div className="timeline">
+        {clock(pos[0])}
         <input
-          aria-label="Volume" type="range"
-          min={0}
-          max={1}
-          step={0.01}
-          value={volume}
-          onChange={(e) => setVolume(parseFloat(e.target.value))}
-          className="w-24"
+          aria-label="Seek"
+          type="range"
+          step=".1"
+          min="0"
+          max={pos[1]}
+          value={pos[0]}
+          onChange={(e) => (audio.current.currentTime = Number(e.target.value))}
         />
+        {clock(pos[1])}
       </div>
-    </div>
+      <button
+        className="sound"
+        aria-label={volume ? "Mute" : "Unmute"}
+        onClick={() => setVolume(volume ? 0 : 0.75)}
+      >
+        {volume ? <Volume2 /> : <VolumeX />}
+      </button>
+      <input
+        className="sound"
+        aria-label="Volume"
+        type="range"
+        min="0"
+        max="1"
+        step=".01"
+        value={volume}
+        onChange={(e) => setVolume(Number(e.target.value))}
+      />
+      <button aria-label="Close player" onClick={close}>
+        <X />
+      </button>
+    </section>
   );
 }

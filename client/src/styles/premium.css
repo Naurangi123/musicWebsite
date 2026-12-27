@@ -1,0 +1,609 @@
+body {
+  --paper: #f7f6f3;
+  --panel: #fff;
+  --raised: #efede9;
+  --ink: #171717;
+  --quiet: #625f5c;
+  --line: #dedcd6;
+  --link: #b23512;
+  --lime: #ff7546;
+  --tint: #ffebe2;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+body.dark {
+  --paper: #101011;
+  --panel: #19191b;
+  --raised: #242427;
+  --ink: #f7f6f4;
+  --quiet: #aaa9af;
+  --line: #2c2c30;
+  --link: #ff875f;
+  --error: #ff9898;
+  --tint: #3a231c;
+}
+.app-sidebar {
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  width: 220px;
+  padding: 32px 20px;
+  gap: 16px;
+}
+.app-brand {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+.app-brand svg,
+.compactLogo svg,
+.kicker,
+.active b {
+  color: var(--lime);
+}
+.app-nav-label {
+  margin: 30px 14px 14px;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.app-nav-link,
+.app-logout,
+.createMix {
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+  line-height: 19px;
+}
+.app-nav-link.active {
+  color: var(--link);
+  background: var(--tint);
+  font-weight: 650;
+}
+.app-nav-link:hover,
+.app-logout:hover,
+.createMix:hover,
+.songRow:hover,
+.sectionTitle button:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+.createMix,
+.roundPlay,
+.solid,
+.ghost,
+.deck button,
+.sectionTitle button,
+.songRow button,
+.songRow > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.createMix {
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin-top: auto;
+  color: var(--ink);
+}
+.app-logout {
+  margin: 0;
+}
+.app-content {
+  padding-inline: clamp(20px, 3.6vw, 64px);
+  max-width: 1520px;
+}
+.topline {
+  height: 92px;
+  gap: 20px;
+}
+.topline form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 17px;
+  width: min(440px, 56%);
+  margin-right: auto;
+  border-radius: 30px;
+  background: var(--raised);
+  color: var(--quiet);
+}
+#root .topline form input[type="search"] {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.topline form:focus-within {
+  outline: 2px solid var(--link);
+}
+.topline .compactLogo {
+  display: none;
+}
+.topline .account-chip {
+  gap: 8px;
+}
+.topline button,
+.newLink,
+.songRow > span,
+.songRow > a:last-child {
+  color: var(--quiet);
+}
+.spotlight {
+  background:
+    linear-gradient(90deg, #111 1%, #111 23%, transparent 73%),
+    url("./feature.webp") right 42% / 73% auto no-repeat,
+    #111;
+  color: #fff;
+  isolation: isolate;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px #ffffff18;
+  padding: clamp(25px, 4vw, 66px);
+  min-height: clamp(300px, 26vw, 420px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.spotlight > div,
+.sectionTitle,
+.sectionTitle a,
+.songRow,
+.timeline,
+.deck {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 750;
+}
+#root .spotlight h1 {
+  font-size: clamp(54px, 6.5vw, 108px);
+  letter-spacing: -0.068em;
+  font-weight: 750;
+  line-height: 1.04;
+  margin: 16px 0 12px;
+}
+.spotlight p {
+  color: #d4d4d6;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+.solid,
+.ghost,
+.more,
+.clearQuery {
+  border-radius: 50px;
+  padding: 12px 21px;
+  font-size: 14px;
+}
+.solid,
+.deck .roundPlay,
+.tile div span:not(.art) {
+  background: var(--lime);
+  color: #19120f;
+}
+.ghost,
+.more,
+.clearQuery {
+  background: #ffffff12;
+  border: 1px solid #ffffff50;
+}
+.solid svg,
+.ghost svg,
+.tile span svg,
+.deck button svg,
+.songRow button svg {
+  width: 18px;
+  height: 18px;
+}
+.solid svg.lucide-play,
+.roundPlay svg,
+.tile span svg,
+.songRow button svg {
+  fill: currentColor;
+}
+.sectionTitle {
+  margin: 34px 0 18px;
+  gap: 9px;
+}
+.sectionTitle h2 {
+  margin-right: auto;
+  font-weight: 700;
+  font-size: clamp(23px, 2vw, 32px);
+}
+.sectionTitle button:not(.solid),
+.songRow button,
+.songRow > a:last-child {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  flex: none;
+}
+.sectionTitle button:not(.solid) svg {
+  width: 17px;
+}
+.sectionTitle a,
+.empty button,
+.clearQuery,
+.more {
+  color: var(--link);
+  font-size: 14px;
+}
+.strip {
+  --cards: 5;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% + 18px) / min(var(--cards), var(--count)) - 18px
+  );
+  gap: 18px;
+  overflow: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  padding: 5px;
+  margin: -5px;
+}
+.tile {
+  text-align: left;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-margin: 5px;
+  display: block;
+}
+.art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 13px;
+  transition: transform 0.3s;
+}
+.mosaic {
+  background-image: url("./art.webp");
+  background-size: 306% 306%;
+}
+.tile > div {
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+}
+.tile div span:not(.art) {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tile:hover div span:not(.art),
+.tile:focus-visible div span:not(.art) {
+  opacity: 1;
+}
+.tile:hover .art {
+  transform: scale(1.035);
+}
+.tile b,
+.tile small,
+.meta b,
+.meta small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tile b,
+.meta b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.tile b {
+  margin-top: 12px;
+}
+.tile small,
+.meta small {
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.artistTile {
+  text-align: center;
+}
+.artistTile .art {
+  border-radius: 50%;
+}
+.songRow {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--line);
+  gap: 17px;
+}
+.meta {
+  flex: 1;
+  min-width: 0;
+}
+.songRow .art,
+.deck .art {
+  width: 49px;
+  height: 49px;
+  border-radius: 8px;
+  flex: none;
+}
+.songRow > span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.songRow > a:last-child {
+  border: none;
+}
+.songRow.active button {
+  background: var(--lime);
+  color: #151515;
+}
+.more,
+.clearQuery {
+  display: block;
+  border-color: var(--line);
+  margin: 22px auto;
+}
+.empty {
+  padding: 42px 0;
+  color: var(--quiet);
+}
+.deck {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 3vw;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -14px 42px #0002;
+  z-index: 60;
+}
+.deck button {
+  min-width: 35px;
+  min-height: 40px;
+}
+.deck .roundPlay {
+  width: 40px;
+  border-radius: 50%;
+}
+.timeline {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--quiet);
+  flex: 2;
+  min-width: 0;
+  margin-inline: 2vw;
+}
+.timeline input {
+  min-width: 0;
+  flex: 1;
+}
+.deck input.sound {
+  width: 8vw;
+}
+.app-sidebar {
+  padding-bottom: calc(20px + var(--dock, 0px));
+}
+.auth-screen {
+  background:
+    linear-gradient(100deg, #0005, #000c),
+    url("./feature.webp") center / cover;
+}
+.auth-screen:before {
+  display: none;
+}
+.auth-panel {
+  border: 1px solid var(--line);
+}
+.wordmark {
+  color: var(--ink);
+}
+#root :focus-visible {
+  outline-color: var(--link);
+}
+#root :is(input, textarea, select):focus {
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.app-content .studio-panel:has(> audio) {
+  background: var(--panel) !important;
+  color: var(--ink);
+}
+.app-content .studio-panel:has(> audio) .studio-panel {
+  background: var(--raised);
+}
+.app-content > .links {
+  padding-bottom: 26px;
+}
+@media (min-width: 1550px) {
+  .strip {
+    --cards: 6;
+  }
+}
+@media (max-width: 1100px) {
+  .strip {
+    --cards: 4;
+  }
+  .app-sidebar {
+    width: 188px;
+    padding-inline: 12px;
+  }
+  .app-content {
+    padding-inline: 24px;
+  }
+  .spotlight {
+    background-size: cover, cover;
+    background-position: center;
+  }
+}
+@media (max-width: 900px) {
+  .strip {
+    --cards: 3;
+  }
+  .deck {
+    gap: 6px;
+  }
+  .deck .sound {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .app-sidebar {
+    width: 100%;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-right: 0;
+    background: var(--panel);
+    gap: 0;
+  }
+  .app-nav {
+    gap: 0;
+    align-items: center;
+  }
+  .navItem {
+    flex: 1;
+    min-width: 0;
+  }
+  .app-nav-link {
+    gap: 3px;
+    font-size: 10px;
+    padding: 7px 0;
+  }
+  .app-sidebar .app-logout,
+  .createMix,
+  .nav3,
+  .nav4,
+  .nav7 {
+    display: none;
+  }
+  .app-content {
+    padding-inline: 16px;
+  }
+  .topline {
+    height: 74px;
+  }
+  .topline .compactLogo {
+    display: flex;
+  }
+  .topline form {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .topline .newLink {
+    display: none;
+  }
+  .topline .account-chip {
+    font-size: 12px;
+  }
+  .topline .account-chip svg {
+    display: none;
+  }
+  .spotlight {
+    padding: 26px 22px;
+    border-radius: 17px;
+    min-height: 285px;
+    background-position:
+      center,
+      65% center;
+    background-image:
+      linear-gradient(90deg, #0c0c0df0, #0c0c0d65 60%, transparent),
+      url("./feature.webp");
+  }
+  #root .spotlight h1 {
+    max-width: 3.2em;
+    font-size: 50px;
+  }
+  .spotlight p {
+    margin-bottom: 19px;
+    font-size: 13px;
+  }
+  .spotlight > div {
+    gap: 8px;
+  }
+  .solid,
+  .ghost {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+  .sectionTitle {
+    margin: 26px 0 15px;
+  }
+  .strip {
+    --cards: 2.35;
+  }
+  .songRow {
+    gap: 9px;
+    padding-inline: 0;
+  }
+  .songRow .art {
+    width: 40px;
+    height: 40px;
+  }
+  .songRow > span {
+    display: none;
+  }
+  .deck {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    padding: 9px 10px 23px;
+    gap: 4px;
+  }
+  .deck .art {
+    width: 36px;
+    height: 36px;
+  }
+  .deck .meta {
+    padding-left: 4px;
+  }
+  .deck .meta b {
+    font-size: 13px;
+  }
+  .timeline {
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    bottom: 3px;
+    font-size: 10px;
+  }
+  .deck button {
+    min-width: 30px;
+  }
+  .deck .roundPlay {
+    width: 36px;
+    min-height: 36px;
+  }
+  .links {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .topline > button {
+    display: none;
+  }
+  .app-content {
+    padding-inline: 12px;
+  }
+  .spotlight {
+    padding: 18px;
+  }
+  .strip {
+    --cards: 2;
+  }
+  .sectionTitle h2 {
+    font-size: 21px;
+  }
+}

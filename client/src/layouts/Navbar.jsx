@@ -1,16 +1,50 @@
-import { Link, useLocation } from 'react-router-dom';
-import { Search, Plus, UserRound } from 'lucide-react';
-
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Search, Plus, UserRound, AudioLines, Sun, Moon } from "lucide-react";
+import { useContext } from "react";
+import { ThemeContext } from "../ThemeContext";
 export default function Navbar({ isAuthenticated }) {
-  const { pathname } = useLocation();
-  return <header className="topline">
-    <Link to="/" className="wordmark">musicify.</Link>
-    <nav aria-label="Browse">
-      {['songs','albums','artists'].map(item =>
-        <Link key={item} aria-current={pathname.split('/')[1] === item ? 'page' : undefined} to={'/'+item}>{item}</Link>)}
-    </nav>
-    <Link aria-label="Search" to="/search"><Search size={21}/></Link>
-    <Link aria-label="Create playlist" to="/createplaylist"><Plus size={21}/></Link>
-    <Link className="account-chip" to={isAuthenticated ? '/profile' : '/login'}><UserRound size={17}/>{isAuthenticated ? 'Profile' : 'Sign in'}</Link>
-  </header>;
+  const { theme, toggleTheme } = useContext(ThemeContext);
+  const navigate = useNavigate(),
+    loc = useLocation();
+  return (
+    <header className="topline">
+      <Link className="compactLogo" aria-label="Musicify" to="/">
+        <AudioLines />
+      </Link>
+      <form
+        key={loc.pathname + loc.search}
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          navigate(
+            "/search?q=" +
+              encodeURIComponent(e.currentTarget.elements.q.value.trim()),
+          );
+        }}
+      >
+        <Search size={19} />
+        <input
+          name="q"
+          type="search"
+          defaultValue={new URLSearchParams(loc.search).get("q") || ""}
+          placeholder="Search music"
+          autoFocus={loc.pathname === "/search" && !loc.search}
+          aria-label="Search songs or artists"
+        />
+      </form>
+      <button onClick={toggleTheme} aria-label="Switch theme">
+        {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+      </button>
+      <Link className="newLink" to="/createplaylist" aria-label="New playlist">
+        <Plus size={20} />
+      </Link>
+      <Link
+        className="account-chip"
+        to={isAuthenticated ? "/profile" : "/login"}
+      >
+        <UserRound size={17} />
+        {isAuthenticated ? "Profile" : "Sign in"}
+      </Link>
+    </header>
+  );
 }

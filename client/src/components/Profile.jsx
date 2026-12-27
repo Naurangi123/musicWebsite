@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { apiUrl } from '../services/api';
 import Loading from '../layouts/Loading';
 import moment from 'moment';
-import { FaTwitter, FaGithub, FaLinkedin, FaEnvelope, FaPenSquare, FaSpotify, FaAccessibleIcon } from 'react-icons/fa';
+import { FaEnvelope, FaPenSquare, FaAccessibleIcon } from 'react-icons/fa';
 import { PiPlaylistFill } from "react-icons/pi";
 import axios from 'axios';
 import { motion } from 'framer-motion';
@@ -125,7 +125,7 @@ export default function Profile() {
               className="text-sm font-semibold studio-link cursor-pointer hover:studio-link transition-colors duration-300"
               onClick={browsePlaylist}
             >
-              Playlist: {user?.playlists?.[0]?.name || "No playlists"} have total {user?.playlists?.[0]?.songs?.length || 0} Songs
+              {user?.playlists?.length ? user.playlists[0].name + " · " + (user.playlists[0].songs?.length || 0) + " tracks" : "No playlists yet"}
             </p>
             <div className="mt-4 flex flex-wrap gap-6 items-center">
               <button
@@ -136,22 +136,6 @@ export default function Profile() {
               >
                 <FaPenSquare size={26} />
               </button>
-
-              <a href="https://open.spotify.com/collection/tracks" target="_blank" rel="noopener noreferrer" title="Spotify">
-                <FaSpotify size={26} className="studio-link hover:studio-link transition-colors duration-300" />
-              </a>
-
-              <a href="https://x.com/Naurangi23" target="_blank" rel="noopener noreferrer" title="Twitter">
-                <FaTwitter size={26} className="studio-link hover:studio-link transition-colors duration-300" />
-              </a>
-
-              <a href="https://github.com/Naurangi123" target="_blank" rel="noopener noreferrer" title="GitHub">
-                <FaGithub size={26} className="studio-muted hover:studio-text transition-colors duration-300" />
-              </a>
-
-              <a href="https://www.linkedin.com/in/naurangi-lal-aa3175228/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                <FaLinkedin size={26} className="studio-link hover:studio-link transition-colors duration-300" />
-              </a>
 
               <a href={`mailto:${user?.email}`} target="_blank" rel="noopener noreferrer" title="Email">
                 <FaEnvelope size={26} className="studio-error hover:studio-error transition-colors duration-300" />
