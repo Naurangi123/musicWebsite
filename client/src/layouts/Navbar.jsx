@@ -32,15 +32,6 @@ export default function Navbar({ isCollapsed, handleLogout, toggleSidebar }) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const settings=()=>{
-    navigate('/setting')
-  }
-
-  const profile=()=>{
-    navigate('/profile')
-  }
-
-
   return (
     <header
       className={`h-16 bg-gradient-to-l from-gray-200 via-fuchsia-200 to-stone-100 shadow-[4px_2px_17px_3px_rgba(72,_92,_178,_0.36)] text-white flex items-center justify-between px-6 fixed top-0 transition-all duration-300 z-30 border-b border-zinc-800 ${isCollapsed ? 'left-16' : 'left-60'

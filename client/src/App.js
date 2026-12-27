@@ -9,7 +9,6 @@ import SidebarLayout from './layouts/Sidebar';
 import NotFound from './layouts/NotFound';
 import PlayerBar from './components/PlayerBar';
 import Library from './pages/Library';
-import AutoColorCycle from './components/ColorCycle';
 
 // Lazy-loaded pages
 const HomePage = React.lazy(() => import('./pages/Home'));
