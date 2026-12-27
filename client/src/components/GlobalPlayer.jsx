@@ -7,7 +7,7 @@ export default function GlobalPlayer() {
   if (!currentTrack) return null
 
   return (
-    <div className="bg-zinc-900 text-white p-4 shadow-md flex items-center justify-between z-50">
+    <div className="studio-panel studio-text p-4 shadow-md flex items-center justify-between z-50">
       <div className="flex items-center gap-4">
         <img
           src={currentTrack.cover}
@@ -16,13 +16,13 @@ export default function GlobalPlayer() {
         />
         <div>
           <h4 className="text-lg font-medium">{currentTrack.title}</h4>
-          <p className="text-sm text-zinc-400">{currentTrack.artist}</p>
+          <p className="text-sm studio-muted">{currentTrack.artist}</p>
         </div>
       </div>
 
       <button
         onClick={togglePlay}
-        className="bg-zinc-700 hover:bg-zinc-600 p-3 rounded-full"
+        className="studio-raised hover:studio-raised p-3 rounded-full"
       >
         {isPlaying ? <Pause size={24} /> : <Play size={24} />}
       </button>

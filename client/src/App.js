@@ -1,7 +1,7 @@
 // App.jsx (or App.js)
 import React, { useState, useEffect, Suspense, useMemo, useCallback } from 'react';
 import { Navigate, BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import './index.css';
 
 import Loading from './layouts/Loading';
@@ -36,7 +36,7 @@ const Search = React.lazy(() => import('./components/Search'));
 
 // Unauthorized Page
 const Unauthorized = () => (
-  <div style={{ padding: '2rem', textAlign: 'center' }}>
+  <div className="auth-panel text-center mx-auto mt-12">
     <h1>Unauthorized Access</h1>
     <p>You do not have permission to view this page.</p>
     <a href="/">Go back to Home</a>
@@ -187,8 +187,8 @@ function App() {
 
 export default function AppWithRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter><MotionConfig reducedMotion="user">
       <App />
-    </BrowserRouter>
+    </MotionConfig></BrowserRouter>
   );
 }

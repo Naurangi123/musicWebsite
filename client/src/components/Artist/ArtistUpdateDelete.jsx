@@ -126,36 +126,36 @@ const ArtistUpdateDelete = () => {
     const closeDeleteModal = () => setIsDeleteModalOpen(false);
 
     if (loading) return <Loading />;
-    if (error) return <p className="text-red-500 text-center mt-6">Error: {error}</p>;
+    if (error) return <p className="studio-error text-center mt-6">Error: {error}</p>;
 
     return (
         <>
             <div className="p-4 max-w-7xl mx-auto">
                 <button
                     onClick={() => navigate(-1)}
-                    className="inline-block mb-6 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition"
+                    className="inline-block mb-6 px-4 py-2 studio-action studio-text rounded-md hover:studio-action transition"
                 >
                     &larr; Back to Artists
                 </button>
 
-                <div className="bg-gray-900 rounded-xl shadow-xl p-6 md:flex md:space-x-6 items-center">
+                <div className="studio-panel rounded-xl shadow-xl p-6 md:flex md:space-x-6 items-center">
                     <div className="flex-shrink-0 mb-6 md:mb-0">
                         <img
                             src={artist?.image_url ? artist.image_url : artist.image}
                             alt={artist.name}
-                            className="w-48 h-48 object-cover rounded-full border-4 border-green-600 shadow-lg"
+                            className="w-48 h-48 object-cover rounded-full border-4 studio-line shadow-lg"
                             loading="lazy"
                         />
                     </div>
-                    <div className="text-gray-100 flex-grow">
+                    <div className="studio-text flex-grow">
                         <h1 className="text-4xl font-extrabold mb-3">{artist.name}</h1>
                         <div className="space-y-2 text-lg">
-                            <p><span className="font-semibold text-green-400">Genre:</span> {artist?.genre || "N/A"}</p>
-                            <p><span className="font-semibold text-green-400">Birth Date:</span> {artist.birth_date || "N/A"}</p>
-                            <p><span className="font-semibold text-green-400">Nationality:</span> {artist.nationality || "N/A"}</p>
+                            <p><span className="font-semibold studio-link">Genre:</span> {artist?.genre || "N/A"}</p>
+                            <p><span className="font-semibold studio-link">Birth Date:</span> {artist.birth_date || "N/A"}</p>
+                            <p><span className="font-semibold studio-link">Nationality:</span> {artist.nationality || "N/A"}</p>
                             <p>
-                                <span className="font-semibold text-green-400">Biography:</span><br />
-                                <span className="block mt-1 text-gray-300 whitespace-pre-wrap max-h-40 overflow-auto">{artist.bio || "No biography available."}</span>
+                                <span className="font-semibold studio-link">Biography:</span><br />
+                                <span className="block mt-1 studio-muted whitespace-pre-wrap max-h-40 overflow-auto">{artist.bio || "No biography available."}</span>
                             </p>
 
                             <ul className="flex space-x-4 mt-3">
@@ -165,7 +165,7 @@ const ArtistUpdateDelete = () => {
                                             href={url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-green-400 hover:text-green-600 transition-colors duration-200 font-semibold"
+                                            className="studio-link hover:studio-link transition-colors duration-200 font-semibold"
                                         >
                                             {platform}
                                         </a>
@@ -176,7 +176,7 @@ const ArtistUpdateDelete = () => {
                         <div className="mt-6 flex space-x-4">
                             <button
                                 onClick={openUpdateModal}
-                                className="flex items-center space-x-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-md shadow-md transition"
+                                className="flex items-center space-x-2 studio-action hover:studio-action studio-text px-5 py-2 rounded-md shadow-md transition"
                                 aria-label="Edit Artist"
                             >
                                 <FaRegEdit size={20} />
@@ -185,7 +185,7 @@ const ArtistUpdateDelete = () => {
 
                             <button
                                 onClick={openDeleteModal}
-                                className="flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-md shadow-md transition"
+                                className="flex items-center space-x-2 studio-delete hover:studio-delete studio-text px-5 py-2 rounded-md shadow-md transition"
                                 aria-label="Delete Artist"
                             >
                                 <FaTrash size={20} />
@@ -198,102 +198,102 @@ const ArtistUpdateDelete = () => {
 
             {/* Update Modal */}
             {isModalUpdateOpen && (
-                <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 px-4">
-                    <div className="bg-gray-900 rounded-lg shadow-lg max-w-lg w-full p-4 relative">
+                <div className="fixed inset-0 studio-ink bg-opacity-70 flex items-center justify-center z-50 px-4">
+                    <div className="studio-panel rounded-lg shadow-lg max-w-lg w-full p-4 relative">
                         <button
                             onClick={closeUpdateModal}
-                            className="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl font-bold focus:outline-none"
+                            className="absolute top-4 right-4 studio-muted hover:studio-text text-3xl font-bold focus:outline-none"
                             aria-label="Close Update Modal"
                         >
                             &times;
                         </button>
-                        <h2 className="text-2xl font-bold text-green-400 mb-2 text-center">Update Artist</h2>
+                        <h2 className="text-2xl font-bold studio-link mb-2 text-center">Update Artist</h2>
                         <form
                             onSubmit={handleUpdateartist}
-                            className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-200"
+                            className="grid grid-cols-1 md:grid-cols-2 gap-4 studio-text"
                         >
                             <label className="block">
-                                <span className="text-green-400 font-semibold block">Name</span>
+                                <span className="studio-link font-semibold block">Name</span>
                                 <input
                                     type="text"
                                     name="name"
                                     value={artistDetails.name}
                                     onChange={handleInputChange}
-                                    className="w-full p-1 rounded-md bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                                    className="w-full p-1 rounded-md studio-panel border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
                                     required
                                 />
                             </label>
 
                             <label className="block">
-                                <span className="text-green-400 font-semibold block">Genre</span>
+                                <span className="studio-link font-semibold block">Genre</span>
                                 <input
                                     type="text"
                                     name="genre"
                                     value={artistDetails.genre}
                                     onChange={handleInputChange}
-                                    className="w-full p-1 rounded-md bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                                    className="w-full p-1 rounded-md studio-panel border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
                                 />
                             </label>
 
                             <label className="block">
-                                <span className="text-green-400 font-semibold block">Birth Date</span>
+                                <span className="studio-link font-semibold block">Birth Date</span>
                                 <input
                                     type="date"
                                     name="birth_date"
                                     value={artistDetails.birth_date}
                                     onChange={handleInputChange}
-                                    className="w-full p-1 rounded-md bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                                    className="w-full p-1 rounded-md studio-panel border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
                                 />
                             </label>
 
                             <label className="block">
-                                <span className="text-green-400 font-semibold block">Nationality</span>
+                                <span className="studio-link font-semibold block">Nationality</span>
                                 <input
                                     type="text"
                                     name="nationality"
                                     value={artistDetails.nationality}
                                     onChange={handleInputChange}
-                                    className="w-full p-1 rounded-md bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                                    className="w-full p-1 rounded-md studio-panel border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
                                 />
                             </label>
 
                             <label className="block md:col-span-2">
-                                <span className="text-green-400 font-semibold block">Biography</span>
+                                <span className="studio-link font-semibold block">Biography</span>
                                 <textarea
                                     name="biography"
                                     value={artistDetails.biography}
                                     onChange={handleInputChange}
                                     rows={2}
-                                    className="w-full p-2 rounded-md bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"
+                                    className="w-full p-2 rounded-md studio-panel border studio-line focus:outline-none focus:ring-2 focus:studio-focus resize-none"
                                 />
                             </label>
 
                             <label className="block md:col-span-2">
-                                <span className="text-green-400 font-semibold block">Artist Image (File Upload)</span>
+                                <span className="studio-link font-semibold block">Artist Image (File Upload)</span>
                                 <input
                                     type="file"
                                     name="image"
                                     accept="image/*"
                                     onChange={handleInputChange}
-                                    className="w-full text-gray-300"
+                                    className="w-full studio-muted"
                                 />
                             </label>
 
                             <label className="block md:col-span-2">
-                                <span className="text-green-400 font-semibold block">Artist Image URL</span>
+                                <span className="studio-link font-semibold block">Artist Image URL</span>
                                 <input
                                     type="text"
                                     name="image_url"
                                     value={artistDetails.image_url || ''}
                                     onChange={handleInputChange}
-                                    className="w-full p-2 rounded-md bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                                    className="w-full p-2 rounded-md studio-panel border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
                                     placeholder="Paste image URL here"
                                 />
                             </label>
 
                             <button
                                 type="submit"
-                                className="md:col-span-2 w-full py-3 bg-green-600 rounded-md hover:bg-green-700 transition font-semibold"
+                                className="md:col-span-2 w-full py-3 studio-action rounded-md hover:studio-action transition font-semibold"
                             >
                                 Update Artist
                             </button>
@@ -305,31 +305,31 @@ const ArtistUpdateDelete = () => {
 
             {/* Delete Modal */}
             {isModalDeleteOpen && (
-                <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-                    <div className="bg-gray-900 rounded-lg shadow-lg max-w-md w-full p-6 relative text-gray-100">
+                <div className="fixed inset-0 studio-ink bg-opacity-70 flex items-center justify-center z-50 p-4">
+                    <div className="studio-panel rounded-lg shadow-lg max-w-md w-full p-6 relative studio-text">
                         <button
                             onClick={closeDeleteModal}
-                            className="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl font-bold focus:outline-none"
+                            className="absolute top-4 right-4 studio-muted hover:studio-text text-3xl font-bold focus:outline-none"
                             aria-label="Close Delete Modal"
                         >
                             &times;
                         </button>
-                        <h3 className="text-xl font-semibold mb-4 text-center text-red-500">
+                        <h3 className="text-xl font-semibold mb-4 text-center studio-error">
                             Confirm Delete
                         </h3>
-                        <p className="mb-6 text-center text-gray-300">
+                        <p className="mb-6 text-center studio-muted">
                             Are you sure you want to delete <strong>{artist.name}</strong>?
                         </p>
                         <div className="flex justify-center space-x-4">
                             <button
                                 onClick={handleDelete}
-                                className="bg-red-600 hover:bg-red-700 text-white py-2 px-6 rounded-md transition"
+                                className="studio-delete hover:studio-delete studio-text py-2 px-6 rounded-md transition"
                             >
                                 Delete
                             </button>
                             <button
                                 onClick={closeDeleteModal}
-                                className="bg-gray-700 hover:bg-gray-600 text-white py-2 px-6 rounded-md transition"
+                                className="studio-raised hover:studio-raised studio-text py-2 px-6 rounded-md transition"
                             >
                                 Cancel
                             </button>

@@ -107,22 +107,22 @@ export default function AlbumCreatePage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-      <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-lg">
-        <h1 className="mb-6 text-center text-3xl font-bold text-gray-900">
+    <div className="flex min-h-screen items-center justify-center studio-panel p-4">
+      <div className="w-full max-w-md rounded-lg studio-panel p-8 shadow-lg">
+        <h1 className="mb-6 text-center text-3xl font-bold studio-text">
           Create New Album
         </h1>
 
         {error && (
-          <div className="mb-4 rounded border border-red-400 bg-red-100 px-4 py-3 text-red-700">
+          <div className="mb-4 rounded border studio-line studio-delete px-4 py-3 studio-error">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6" noValidate>
           <div>
-            <label htmlFor="name" className="mb-2 block font-semibold text-gray-700">
-              Album Name<span className="text-red-500">*</span>
+            <label htmlFor="name" className="mb-2 block font-semibold studio-text">
+              Album Name<span className="studio-error">*</span>
             </label>
             <input
               id="name"
@@ -132,7 +132,7 @@ export default function AlbumCreatePage() {
               onChange={handleInputChange}
               placeholder="Enter album name"
               required
-              className="w-full rounded border border-gray-300 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300"
+              className="w-full rounded border studio-line px-4 py-3 focus:studio-line focus:outline-none focus:ring-2 focus:studio-focus"
               disabled={submitting}
             />
           </div>
@@ -140,12 +140,12 @@ export default function AlbumCreatePage() {
           <div>
             <label
               htmlFor="artist_id"
-              className="mb-2 block font-semibold text-gray-700"
+              className="mb-2 block font-semibold studio-text"
             >
-              Artist<span className="text-red-500">*</span>
+              Artist<span className="studio-error">*</span>
             </label>
             {loadingArtists ? (
-              <p className="text-gray-500">Loading artists...</p>
+              <p className="studio-muted">Loading artists...</p>
             ) : (
               <select
                 id="artist_id"
@@ -153,7 +153,7 @@ export default function AlbumCreatePage() {
                 value={albumData.artist_id}
                 onChange={handleInputChange}
                 required
-                className="w-full rounded border border-gray-300 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                className="w-full rounded border studio-line px-4 py-3 focus:studio-line focus:outline-none focus:ring-2 focus:studio-focus"
                 disabled={submitting}
               >
                 <option value="">Select an artist</option>
@@ -169,9 +169,9 @@ export default function AlbumCreatePage() {
           <div>
             <label
               htmlFor="release_date"
-              className="mb-2 block font-semibold text-gray-700"
+              className="mb-2 block font-semibold studio-text"
             >
-              Release Date<span className="text-red-500">*</span>
+              Release Date<span className="studio-error">*</span>
             </label>
             <input
               id="release_date"
@@ -180,7 +180,7 @@ export default function AlbumCreatePage() {
               value={albumData.release_date}
               onChange={handleInputChange}
               required
-              className="w-full rounded border border-gray-300 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300"
+              className="w-full rounded border studio-line px-4 py-3 focus:studio-line focus:outline-none focus:ring-2 focus:studio-focus"
               disabled={submitting}
             />
           </div>
@@ -188,7 +188,7 @@ export default function AlbumCreatePage() {
           <div>
             <label
               htmlFor="cover_image"
-              className="mb-2 block font-semibold text-gray-700"
+              className="mb-2 block font-semibold studio-text"
             >
               Album Cover Image
             </label>
@@ -199,7 +199,7 @@ export default function AlbumCreatePage() {
               type="file"
               accept="image/*"
               onChange={handleInputChange}
-              className="w-full cursor-pointer rounded border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
+              className="w-full cursor-pointer rounded border studio-line px-4 py-2 focus:outline-none focus:ring-2 focus:studio-focus"
               disabled={submitting}
             />
             {imagePreview && (
@@ -214,7 +214,7 @@ export default function AlbumCreatePage() {
           <button
             type="submit"
             disabled={submitting}
-            className={`w-full rounded bg-green-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500 ${
+            className={`w-full rounded studio-action px-6 py-3 font-semibold studio-text transition-colors hover:studio-action focus:outline-none focus:ring-4 focus:studio-focus ${
               submitting ? "cursor-not-allowed opacity-70" : ""
             }`}
           >

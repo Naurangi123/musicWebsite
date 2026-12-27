@@ -318,15 +318,15 @@ export default function SongDetail() {
 
 
   if (loading) return <Loading />;
-  if (error) return <p className="text-red-600 text-center mt-4">Error: {error}</p>;
+  if (error) return <p className="studio-error text-center mt-4">Error: {error}</p>;
   if (!song) return null;
 
   return (
-    <div className="w-full px-4 md:px-8 py-6 bg-gradient-to-r from-purple-700 to-indigo-700 min-h-screen text-white">
+    <div className="w-full px-4 md:px-8 py-6 studio-panel   min-h-screen studio-text">
       <div className="flex justify-start mb-6">
         <button
           onClick={() => navigate(-1)}
-          className="bg-gradient-to-r from-purple-500 to-indigo-600 px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition duration-300"
+          className="studio-panel   px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition duration-300"
           title="Go Back"
           aria-label="Go Back"
         >
@@ -344,7 +344,7 @@ export default function SongDetail() {
             overflow: 'hidden',
             position: 'relative',
           }}
-          className="flex-1 bg-gradient-to-br from-purple-600 to-indigo-800 rounded-xl p-6 flex flex-col items-center shadow-2xl relative">
+          className="flex-1 studio-panel   rounded-xl p-6 flex flex-col items-center shadow-2xl relative">
             <FlyingIcons active={isPlaying || isHovered} />
           <img
             className="w-full max-w-xs rounded-lg shadow-lg"
@@ -368,7 +368,7 @@ export default function SongDetail() {
             <div
               ref={progressBarRef}
               onClick={seek}
-              className="w-full h-3 rounded-full bg-gray-400 cursor-pointer relative"
+              className="w-full h-3 rounded-full studio-panel cursor-pointer relative"
               role="slider"
               tabIndex={0}
               aria-label="Song progress bar"
@@ -392,14 +392,14 @@ export default function SongDetail() {
               }}
             >
               <div
-                className="h-3 rounded-full bg-orange-600 transition-all duration-200"
+                className="h-3 rounded-full studio-action transition-all duration-200"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
             <div className="flex justify-center items-center space-x-6 mt-6 relative">
               <button
-                className="p-3 bg-blue-600 rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
+                className="p-3 studio-action rounded-full shadow-lg hover:studio-action transition duration-300"
                 title="Previous"
                 aria-label="Previous song"
               >
@@ -408,7 +408,7 @@ export default function SongDetail() {
 
               <button
                 onClick={togglePlayPause}
-                className="p-4 bg-purple-700 rounded-full shadow-xl hover:bg-purple-800 transition duration-300 relative flex justify-center items-center"
+                className="p-4 studio-action rounded-full shadow-xl hover:studio-action transition duration-300 relative flex justify-center items-center"
                 title={isPlaying ? "Pause" : "Play"}
                 aria-label={isPlaying ? "Pause" : "Play"}
                 onMouseEnter={(e) => {
@@ -419,7 +419,7 @@ export default function SongDetail() {
               </button>
 
               <button
-                className="p-3 bg-blue-600 rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
+                className="p-3 studio-action rounded-full shadow-lg hover:studio-action transition duration-300"
                 title="Next"
                 aria-label="Next song"
               >
@@ -429,7 +429,7 @@ export default function SongDetail() {
           </div>
         </div>
 
-        <div className="flex-1 bg-gradient-to-br from-purple-700 to-indigo-900 rounded-xl p-6 shadow-2xl flex flex-col space-y-6">
+        <div className="flex-1 studio-panel   rounded-xl p-6 shadow-2xl flex flex-col space-y-6">
           <h2 className="text-3xl font-semibold text-center">{song.title}</h2>
           <div>
             <div className="flex items-center space-x-2 mb-3 text-lg">
@@ -440,10 +440,10 @@ export default function SongDetail() {
               comments.map((comment) => (
                 <div
                   key={comment.id}
-                  className="border-b border-purple-600 py-2 last:border-none"
+                  className="border-b studio-line py-2 last:border-none"
                 >
-                  <p className="text-gray-300 text-sm">
-                    <span className="font-semibold text-white">
+                  <p className="studio-muted text-sm">
+                    <span className="font-semibold studio-text">
                       {comment.user.username}
                     </span>
                     : {comment.content}
@@ -451,14 +451,14 @@ export default function SongDetail() {
                 </div>
               ))
             ) : (
-              <p className="text-gray-400">No comments yet.</p>
+              <p className="studio-muted">No comments yet.</p>
             )}
           </div>
           <div className="flex items-center space-x-2">
             {liked ? (
               <FaHeart
                 onClick={handleLike}
-                className="text-red-600 cursor-pointer hover:scale-110 transition-transform duration-200"
+                className="studio-error cursor-pointer hover:scale-110 transition-transform duration-200"
                 size={24}
                 title="Unlike"
                 aria-label="Unlike"
@@ -470,7 +470,7 @@ export default function SongDetail() {
             ) : (
               <FaRegHeart
                 onClick={handleLike}
-                className="text-gray-400 cursor-pointer hover:text-red-600 hover:scale-110 transition-all duration-200"
+                className="studio-muted cursor-pointer hover:studio-error hover:scale-110 transition-all duration-200"
                 size={24}
                 title="Like"
                 aria-label="Like"
@@ -486,7 +486,7 @@ export default function SongDetail() {
             <div className="flex space-x-2">
               <input
                 type="text"
-                className="flex-grow px-4 py-2 rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="flex-grow px-4 py-2 rounded-md studio-panel studio-text studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus"
                 placeholder="Write a comment..."
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
@@ -494,7 +494,7 @@ export default function SongDetail() {
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-purple-600 rounded-md hover:bg-purple-700 transition duration-300"
+                className="px-4 py-2 studio-action rounded-md hover:studio-action transition duration-300"
                 title="Add Comment"
                 aria-label="Add Comment"
               >
@@ -505,7 +505,7 @@ export default function SongDetail() {
           <div className="flex space-x-6 justify-center mt-6">
             <button
               onClick={addSongToPlaylist}
-              className="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 transition duration-300 px-4 py-2 rounded-md shadow-md"
+              className="flex items-center space-x-2 studio-action hover:studio-action transition duration-300 px-4 py-2 rounded-md shadow-md"
               title="Add to Playlist"
               aria-label="Add song to playlist"
             >
@@ -515,7 +515,7 @@ export default function SongDetail() {
 
             <button
               onClick={() => navigate("/playlists")}
-              className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 transition duration-300 px-4 py-2 rounded-md shadow-md"
+              className="flex items-center space-x-2 studio-action hover:studio-action transition duration-300 px-4 py-2 rounded-md shadow-md"
               title="Browse Playlists"
               aria-label="Browse playlists"
             >
@@ -525,7 +525,7 @@ export default function SongDetail() {
 
             <button
               onClick={() => navigate("/allsongs")}
-              className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 transition duration-300 px-4 py-2 rounded-md shadow-md"
+              className="flex items-center space-x-2 studio-action hover:studio-action transition duration-300 px-4 py-2 rounded-md shadow-md"
               title="Browse Songs"
               aria-label="Browse all songs"
             >

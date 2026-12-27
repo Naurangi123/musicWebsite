@@ -26,13 +26,13 @@ export default function CreatePlayList() {
   };
 
   if (loading) return <Loading />;
-  if (error) return <div className="text-red-500 text-center mt-6">{error}</div>;
+  if (error) return <div className="studio-error text-center mt-6">{error}</div>;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-indigo-800 to-indigo-700 flex items-center justify-center px-4">
+    <div className="min-h-screen studio-panel    flex items-center justify-center px-4">
       <form
         onSubmit={createPlaylist}
-        className="bg-gray-900 bg-opacity-90 backdrop-blur-sm max-w-md w-full p-8 rounded-3xl shadow-xl text-white"
+        className="studio-panel bg-opacity-90 backdrop-blur-sm max-w-md w-full p-8 rounded-3xl shadow-xl studio-text"
       >
         <h2 className="text-4xl font-bold mb-6 text-center tracking-wide drop-shadow-lg">
           Create New Playlist
@@ -41,7 +41,7 @@ export default function CreatePlayList() {
         <div className="mb-6">
           <label
             htmlFor="name"
-            className="block text-lg font-semibold mb-2 text-indigo-300"
+            className="block text-lg font-semibold mb-2 studio-link"
           >
             Playlist Name
           </label>
@@ -52,14 +52,14 @@ export default function CreatePlayList() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            className="w-full px-4 py-3 rounded-xl bg-indigo-800 placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+            className="w-full px-4 py-3 rounded-xl studio-action studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus transition"
           />
         </div>
 
         <div className="mb-6 flex items-center space-x-4">
           <label
             htmlFor="isPublic"
-            className="text-lg font-semibold text-indigo-300"
+            className="text-lg font-semibold studio-link"
           >
             Public Playlist?
           </label>
@@ -68,13 +68,13 @@ export default function CreatePlayList() {
             type="checkbox"
             checked={isPublic}
             onChange={(e) => setIsPublic(e.target.checked)}
-            className="w-6 h-6 rounded-md cursor-pointer accent-indigo-500"
+            className="w-6 h-6 rounded-md cursor-pointer studio-focus"
           />
         </div>
 
         <button
           type="submit"
-          className="w-full py-3 mt-4 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-semibold text-white shadow-lg transition-colors focus:outline-none focus:ring-4 focus:ring-indigo-400"
+          className="w-full py-3 mt-4 studio-action hover:studio-action rounded-xl font-semibold studio-text shadow-lg transition-colors focus:outline-none focus:ring-4 focus:studio-focus"
         >
           Create Playlist
         </button>

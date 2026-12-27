@@ -5,16 +5,16 @@ import { FaMusic } from "react-icons/fa";
 export default function Loading({ theme = "green" }) {
   const colors = {
     green: {
-      pulse: "bg-green-500 opacity-50",
-      border: "border-green-600",
-      inner: "bg-green-700",
-      text: "text-green-600",
+      pulse: "studio-action opacity-50",
+      border: "studio-line",
+      inner: "studio-action",
+      text: "studio-link",
     },
     pink: {
-      pulse: "bg-pink-500 opacity-50",
-      border: "border-pink-600",
-      inner: "bg-pink-700",
-      text: "text-pink-600",
+      pulse: "studio-action opacity-50",
+      border: "studio-line",
+      inner: "studio-action",
+      text: "studio-link",
     },
   };
 
@@ -38,7 +38,7 @@ export default function Loading({ theme = "green" }) {
         <span className={`absolute inset-5 rounded-full ${colorClasses.inner}`}></span>
 
         <FaMusic
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white text-4xl animate-bounce"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 studio-text text-4xl animate-bounce"
           aria-hidden="true"
         />
       </div>

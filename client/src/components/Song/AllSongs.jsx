@@ -327,7 +327,7 @@ export default function AllSongs() {
   const onEnded = () => nextSong();
 
   if (loading) return <Loading />;
-  if (error) return <div className="text-red-500 text-center mt-4">Error: {error}</div>;
+  if (error) return <div className="studio-error text-center mt-4">Error: {error}</div>;
 
   const song = songs[currentSongIndex];
 
@@ -366,7 +366,7 @@ export default function AllSongs() {
         position: 'relative',
       }}
     >
-      <div className="relative w-full max-w-md bg-gray-900 bg-opacity-80 rounded-3xl shadow-2xl overflow-hidden select-none">
+      <div className="relative w-full max-w-md studio-panel bg-opacity-80 rounded-3xl shadow-2xl overflow-hidden select-none">
 
         {/* Flying icons container */}
         <div className="pointer-events-none absolute inset-0 overflow-visible z-20">
@@ -449,7 +449,7 @@ export default function AllSongs() {
           />
           {isPlaying && (
             <motion.div
-              className="absolute bottom-6 left-6 bg-green-500 rounded-full w-4 h-4 animate-pulse shadow-lg"
+              className="absolute bottom-6 left-6 studio-action rounded-full w-4 h-4 animate-pulse shadow-lg"
               title="Playing"
               initial={{ scale: 0.7, opacity: 0.6 }}
               animate={{ scale: 1.3, opacity: 1 }}
@@ -459,9 +459,9 @@ export default function AllSongs() {
         </div>
 
         {/* Song info */}
-        <div className="px-6 py-4 text-center text-white">
+        <div className="px-6 py-4 text-center studio-text">
           <h2 className="text-2xl font-bold tracking-wide truncate">{song.title}</h2>
-          <p className="mt-1 text-gray-400 text-sm">{song.artist || "Unknown Artist"}</p>
+          <p className="mt-1 studio-muted text-sm">{song.artist || "Unknown Artist"}</p>
         </div>
 
         {/* Audio element */}
@@ -474,9 +474,9 @@ export default function AllSongs() {
         />
 
         {/* Progress bar */}
-        <div className="h-1 bg-gray-700 mx-6 rounded-full overflow-hidden mb-4">
+        <div className="h-1 studio-raised mx-6 rounded-full overflow-hidden mb-4">
           <motion.div
-            className="h-full bg-green-500 rounded-full"
+            className="h-full studio-action rounded-full"
             style={{ width: `${progress}%` }}
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
@@ -491,7 +491,7 @@ export default function AllSongs() {
             whileTap={{ scale: 0.9 }}
             onClick={previousSong}
             aria-label="Previous Song"
-            className="text-gray-400 hover:text-green-500 transition-colors duration-300"
+            className="studio-muted hover:studio-link transition-colors duration-300"
           >
             <TbPlayerTrackPrevFilled size={32} />
           </motion.button>
@@ -501,7 +501,7 @@ export default function AllSongs() {
             whileTap={{ scale: 0.8 }}
             onClick={playPauseSong}
             aria-label={isPlaying ? "Pause" : "Play"}
-            className="text-white bg-green-500 hover:bg-green-600 shadow-lg rounded-full p-5 flex items-center justify-center transition-colors duration-300"
+            className="studio-text studio-action hover:studio-action shadow-lg rounded-full p-5 flex items-center justify-center transition-colors duration-300"
           >
             <AnimatePresence exitBeforeEnter initial={false}>
               {isPlaying ? (
@@ -531,7 +531,7 @@ export default function AllSongs() {
             whileTap={{ scale: 0.9 }}
             onClick={nextSong}
             aria-label="Next Song"
-            className="text-gray-400 hover:text-green-500 transition-colors duration-300"
+            className="studio-muted hover:studio-link transition-colors duration-300"
           >
             <TbPlayerTrackNextFilled size={32} />
           </motion.button>

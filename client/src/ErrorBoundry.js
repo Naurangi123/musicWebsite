@@ -22,13 +22,13 @@ class ErrorBoundary extends Component {
     // If there is an error, show the fallback UI
     if (this.state.hasError) {
       return (
-        <div className='flex justify-center items-center min-h-screen bg-gray-100'>
-            <div className='text-center p-8 bg-white shadow-lg rounded-lg border border-gray-300'>
-                <h1 className='text-4xl font-bold text-red-600 mb-4'>Something went wrong.</h1>
-                <p className='text-xl text-red-700 mb-6'>{this.state.errorMessage}</p>
+        <div className='flex justify-center items-center min-h-screen auth-screen'>
+            <div className='text-center p-8 auth-panel'>
+                <h1 className='text-4xl font-bold studio-error mb-4'>Something went wrong.</h1>
+                <p className='text-xl studio-error mb-6'>{this.state.errorMessage}</p>
                 <button
                 onClick={() => window.location.reload()}
-                className='px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none'>
+                className='px-6 py-3 studio-action rounded-lg focus:outline-none'>
                 Try Again
                 </button>
             </div>

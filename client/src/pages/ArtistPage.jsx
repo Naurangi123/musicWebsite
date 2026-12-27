@@ -106,17 +106,17 @@ export default function ArtistPage() {
   };
 
   return (
-    <div className="flex w-full min-h-screen justify-center items-center p-6 bg-slate-100">
-      <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-lg relative">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">
+    <div className="flex w-full min-h-screen justify-center items-center p-6 studio-panel">
+      <div className="studio-panel p-8 rounded-lg shadow-lg w-full max-w-lg relative">
+        <h2 className="text-3xl font-bold text-center studio-text mb-8">
           Artist Information
         </h2>
 
         <form onSubmit={handleArtist} className="space-y-6">
           {/* Name */}
           <div>
-            <label htmlFor="name" className="block text-lg text-gray-700 mb-2">
-              Artist Name <span className="text-red-500">*</span>
+            <label htmlFor="name" className="block text-lg studio-text mb-2">
+              Artist Name <span className="studio-error">*</span>
             </label>
             <input
               type="text"
@@ -126,14 +126,14 @@ export default function ArtistPage() {
               value={artistData.name}
               onChange={handleInputChange}
               required
-              className="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border studio-line rounded-md shadow-sm focus:ring-2 focus:studio-focus"
             />
           </div>
 
           {/* Bio */}
           <div>
-            <label htmlFor="bio" className="block text-lg text-gray-700 mb-2">
-              Bio <span className="text-red-500">*</span>
+            <label htmlFor="bio" className="block text-lg studio-text mb-2">
+              Bio <span className="studio-error">*</span>
             </label>
             <textarea
               name="bio"
@@ -143,13 +143,13 @@ export default function ArtistPage() {
               onChange={handleInputChange}
               required
               rows={4}
-              className="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full p-3 border studio-line rounded-md shadow-sm focus:ring-2 focus:studio-focus resize-none"
             />
           </div>
 
           {/* Image Upload OR URL */}
           <div>
-            <label className="block text-lg text-gray-700 mb-2">Artist Image</label>
+            <label className="block text-lg studio-text mb-2">Artist Image</label>
 
             {/* File upload */}
             <input
@@ -157,11 +157,11 @@ export default function ArtistPage() {
               id="imageFile"
               accept="image/*"
               onChange={handleImageChange}
-              className="block w-full text-gray-700 mb-2"
+              className="block w-full studio-text mb-2"
             />
 
             {/* OR text */}
-            <p className="text-center mb-2 text-gray-500 font-semibold">OR</p>
+            <p className="text-center mb-2 studio-muted font-semibold">OR</p>
 
             {/* Image URL input */}
             <input
@@ -170,7 +170,7 @@ export default function ArtistPage() {
               placeholder="Enter image URL"
               value={artistData.imageUrl}
               onChange={handleInputChange}
-              className="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border studio-line rounded-md shadow-sm focus:ring-2 focus:studio-focus"
             />
 
             {/* Image preview (file or URL) */}
@@ -185,7 +185,7 @@ export default function ArtistPage() {
 
           {/* Website */}
           <div>
-            <label htmlFor="website" className="block text-lg text-gray-700 mb-2">
+            <label htmlFor="website" className="block text-lg studio-text mb-2">
               Website
             </label>
             <input
@@ -195,45 +195,45 @@ export default function ArtistPage() {
               placeholder="Enter Website URL"
               value={artistData.website}
               onChange={handleInputChange}
-              className="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border studio-line rounded-md shadow-sm focus:ring-2 focus:studio-focus"
             />
           </div>
 
           {/* Social Media URLs */}
           <div>
-            <label className="block text-lg text-gray-700 mb-2">Social Media</label>
+            <label className="block text-lg studio-text mb-2">Social Media</label>
             <div className="space-y-4">
               <div className="flex items-center space-x-3">
-                <FaTwitter className="text-blue-400 w-6 h-6" />
+                <FaTwitter className="studio-link w-6 h-6" />
                 <input
                   type="url"
                   name="twitter"
                   placeholder="Twitter URL"
                   value={artistData.socialMedia.twitter}
                   onChange={handleSocialChange}
-                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400"
+                  className="w-full p-2 border studio-line rounded-md focus:ring-2 focus:studio-focus"
                 />
               </div>
               <div className="flex items-center space-x-3">
-                <FaInstagram className="text-pink-500 w-6 h-6" />
+                <FaInstagram className="studio-link w-6 h-6" />
                 <input
                   type="url"
                   name="instagram"
                   placeholder="Instagram URL"
                   value={artistData.socialMedia.instagram}
                   onChange={handleSocialChange}
-                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500"
+                  className="w-full p-2 border studio-line rounded-md focus:ring-2 focus:studio-focus"
                 />
               </div>
               <div className="flex items-center space-x-3">
-                <FaFacebook className="text-blue-700 w-6 h-6" />
+                <FaFacebook className="studio-link w-6 h-6" />
                 <input
                   type="url"
                   name="facebook"
                   placeholder="Facebook URL"
                   value={artistData.socialMedia.facebook}
                   onChange={handleSocialChange}
-                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-700"
+                  className="w-full p-2 border studio-line rounded-md focus:ring-2 focus:studio-focus"
                 />
               </div>
             </div>
@@ -241,7 +241,7 @@ export default function ArtistPage() {
 
           {/* Nationality */}
           <div>
-            <label htmlFor="nationality" className="block text-lg text-gray-700 mb-2">
+            <label htmlFor="nationality" className="block text-lg studio-text mb-2">
               Nationality
             </label>
             <input
@@ -251,7 +251,7 @@ export default function ArtistPage() {
               placeholder="Enter Nationality"
               value={artistData.nationality}
               onChange={handleInputChange}
-              className="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border studio-line rounded-md shadow-sm focus:ring-2 focus:studio-focus"
             />
           </div>
 
@@ -260,12 +260,12 @@ export default function ArtistPage() {
             <button
               type="submit"
               disabled={loading}
-              className={`px-8 py-3 rounded-md text-white font-semibold focus:outline-none 
-                ${loading ? "bg-gray-400 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"}`}
+              className={`px-8 py-3 rounded-md studio-text font-semibold focus:outline-none
+                ${loading ? "studio-panel cursor-not-allowed" : "studio-action hover:studio-action"}`}
             >
               {loading ? (
                 <svg
-                  className="animate-spin h-6 w-6 text-white mx-auto"
+                  className="animate-spin h-6 w-6 studio-text mx-auto"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
@@ -286,7 +286,7 @@ export default function ArtistPage() {
                 </svg>
               ) : success ? (
                 <div className="flex items-center space-x-2">
-                  <FaCheckCircle className="text-green-300 w-6 h-6" />
+                  <FaCheckCircle className="studio-link w-6 h-6" />
                   <span>Success!</span>
                 </div>
               ) : (
@@ -297,7 +297,7 @@ export default function ArtistPage() {
 
           {/* Error message */}
           {error && (
-            <p className="mt-4 text-red-600 font-semibold text-center">
+            <p className="mt-4 studio-error font-semibold text-center">
               Error: {error.message || "Something went wrong."}
             </p>
           )}

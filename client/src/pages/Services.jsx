@@ -18,7 +18,7 @@ const servicesData = [
     description: (
       <>
         Upload your favorite songs.{' '}
-        <a className='text-orange-500 hover:text-white font-semibold text-lg underline' href='/createsong'>Upload a Song</a>.{' '}
+        <a className='studio-link hover:studio-text font-semibold text-lg underline' href='/createsong'>Upload a Song</a>.{' '}
         Enjoy a sleek UI to elevate your experience.
       </>
     ),
@@ -29,7 +29,7 @@ const servicesData = [
     description: (
       <>
         Share your favorite artists.{' '}
-        <a className='text-orange-500 hover:text-white font-semibold text-lg underline' href='/createartist'>Upload Artist</a>.{' '}
+        <a className='studio-link hover:studio-text font-semibold text-lg underline' href='/createartist'>Upload Artist</a>.{' '}
         Discover and connect with music communities.
       </>
     ),
@@ -40,7 +40,7 @@ const servicesData = [
     description: (
       <>
         Add your top albums to the collection.{' '}
-        <a className='text-orange-500 hover:text-white font-semibold text-lg underline' href='/createalbum'>Upload an Album</a>.{' '}
+        <a className='studio-link hover:studio-text font-semibold text-lg underline' href='/createalbum'>Upload an Album</a>.{' '}
         Experience smooth navigation and vibrant layouts.
       </>
     ),
@@ -49,7 +49,7 @@ const servicesData = [
 ];
 
 const ServiceCard = ({ title, description, icon }) => (
-  <div className="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-md hover:shadow-xl transition-shadow duration-300 hover:scale-105 transform text-white">
+  <div className="studio-panel backdrop-blur-md p-6 rounded-2xl border studio-line shadow-md hover:shadow-xl transition-shadow duration-300 hover:scale-105 transform studio-text">
     <div className="text-5xl mb-4">{icon}</div>
     <h3 className="text-2xl font-bold">{title}</h3>
     <p className="mt-2 text-base leading-relaxed">{description}</p>
@@ -58,12 +58,12 @@ const ServiceCard = ({ title, description, icon }) => (
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-zinc-900 to-gray-800 text-white relative pb-24">
+    <div className="min-h-screen studio-panel    studio-text relative pb-24">
       <div className="text-center py-16 px-4 sm:px-6 lg:px-8">
-        <h1 className="text-5xl sm:text-6xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-pink-500">
+        <h1 className="text-5xl sm:text-6xl font-extrabold mb-6 bg-clip-text studio-text studio-panel  ">
           Explore Our Music Services
         </h1>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+        <p className="text-lg studio-muted max-w-2xl mx-auto">
           From web development to uploading your music collection — we’ve got everything you need to showcase your music in style.
         </p>
       </div>
@@ -80,12 +80,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </div>
-      <div className="fixed bottom-0 left-0 w-full bg-black/80 backdrop-blur-md text-white px-6 py-4 flex justify-between items-center shadow-inner">
-        <span className="font-semibold">🎶 Now Playing: Your Music Title Here</span>
-        <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md font-semibold transition-all">
-          ▶ Play
-        </button>
-      </div>
+
     </div>
   );
 }

@@ -46,7 +46,7 @@ export default function CollaborativePlaylists() {
         />
         <button
           onClick={handleCreatePlaylist}
-          className="bg-blue-600 text-white px-4 rounded hover:bg-blue-700 transition"
+          className="studio-action studio-text px-4 rounded hover:studio-action transition"
         >
           Create
         </button>

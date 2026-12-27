@@ -66,15 +66,15 @@ export default function ProfileUpdate() {
     }
   };
 
-  if (loading) return <div className="text-center text-white">Loading...</div>;
-  if (error) return <div className="text-center text-red-500">{error}</div>;
-  if (!user) return <div className="text-center text-white">User not found</div>;
+  if (loading) return <div className="text-center studio-text">Loading...</div>;
+  if (error) return <div className="text-center studio-error">{error}</div>;
+  if (!user) return <div className="text-center studio-text">User not found</div>;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-zinc-900 to-black flex items-center justify-center px-4">
+    <div className="min-h-screen studio-panel    flex items-center justify-center px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-xl bg-zinc-800/70 backdrop-blur-md border border-zinc-700 p-8 rounded-xl shadow-2xl space-y-6 text-white"
+        className="w-full max-w-xl studio-panel backdrop-blur-md border studio-line p-8 rounded-xl shadow-2xl space-y-6 studio-text"
       >
         <h2 className="text-3xl font-extrabold text-center mb-4 tracking-tight">Edit Your Profile</h2>
 
@@ -85,7 +85,7 @@ export default function ProfileUpdate() {
             value={profileData.bio}
             onChange={handleChange}
             placeholder="Tell us about yourself..."
-            className="w-full p-3 rounded-lg bg-zinc-700 border border-zinc-600 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="w-full p-3 rounded-lg studio-raised border studio-line studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus"
           />
         </div>
 
@@ -97,7 +97,7 @@ export default function ProfileUpdate() {
             value={profileData.phone_number}
             onChange={handleChange}
             placeholder="Your contact number"
-            className="w-full p-3 rounded-lg bg-zinc-700 border border-zinc-600 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="w-full p-3 rounded-lg studio-raised border studio-line studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus"
           />
         </div>
 
@@ -107,15 +107,15 @@ export default function ProfileUpdate() {
             type="file"
             name="profile_picture"
             onChange={handleChange}
-            className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-green-500 file:text-white hover:file:bg-green-600 cursor-pointer"
+            className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:studio-action file:studio-text hover:file:studio-action cursor-pointer"
           />
         </div>
 
-        {error && <p className="text-red-500 text-center">{error}</p>}
+        {error && <p className="studio-error text-center">{error}</p>}
 
         <button
           type="submit"
-          className="w-full py-3 px-6 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg transition duration-300 shadow-lg focus:outline-none focus:ring-2 focus:ring-green-400"
+          className="w-full py-3 px-6 studio-action hover:studio-action studio-text font-semibold rounded-lg transition duration-300 shadow-lg focus:outline-none focus:ring-2 focus:studio-focus"
         >
           Save Changes
         </button>

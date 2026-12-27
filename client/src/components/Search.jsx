@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 // import { useEffect, useState } from 'react'
 // import { searchMusic, getData } from '../services/apiServices'
 
@@ -196,11 +197,11 @@ export default function Search() {
     }
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-8"><h1>Search</h1>
             <input
-                type="text"
+                type="search" aria-label="Search songs and artists"
                 placeholder="Search for songs, artists..."
-                className="w-full p-3 rounded-md bg-zinc-800 text-white placeholder-zinc-400"
+                className="w-full p-3 rounded-md studio-panel studio-text studio-placeholder"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
             />
@@ -210,7 +211,7 @@ export default function Search() {
                     <h2 className="text-xl font-semibold mb-3">Songs</h2>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                         {visibleSongs.map((song) => (
-                            <div key={song.id} className="bg-zinc-800 rounded-lg p-4 hover:bg-zinc-700 cursor-pointer">
+                            <Link to={'/song/'+song.id+'/play'} key={song.id} className="studio-panel rounded-lg p-4 hover:studio-raised cursor-pointer">
                                 <img
                                     src={song.song_cover_url}
                                     alt={song.title}
@@ -218,14 +219,14 @@ export default function Search() {
                                     onError={(e) => { e.target.src = 'https://randomuser.me/api/portraits/men/75.jpg' }}
                                 />
                                 <h3 className="text-base font-semibold">{song.title}</h3>
-                                <p className="text-sm text-zinc-400">{song.artist?.name}</p>
-                            </div>
+                                <p className="text-sm studio-muted">{song.artist?.name}</p>
+                            </Link>
                         ))}
                     </div>
                     {visibleSongs.length < allResults.songs.length && (
                         <div className="text-center mt-4">
                             <button
-                                className="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded"
+                                className="studio-raised hover:studio-raised studio-text px-4 py-2 rounded"
                                 onClick={loadMoreSongs}
                             >
                                 Load More Songs
@@ -240,20 +241,20 @@ export default function Search() {
                     <h2 className="text-xl font-semibold mb-3">Artists</h2>
                     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
                         {visibleArtists.map((artist) => (
-                            <div key={artist.id} className="bg-zinc-800 rounded-lg p-4 hover:bg-zinc-700 cursor-pointer text-center">
+                            <Link to={'/artists/'+artist.id} key={artist.id} className="studio-panel rounded-lg p-4 hover:studio-raised cursor-pointer text-center">
                                 <img
                                     src={artist.image_url}
                                     alt={artist.name}
                                     className="rounded-full mx-auto mb-2 h-24 w-24 object-cover"
                                 />
                                 <h3 className="text-sm font-medium">{artist.name}</h3>
-                            </div>
+                            </Link>
                         ))}
                     </div>
                     {visibleArtists.length < allResults.artists.length && (
                         <div className="text-center mt-4">
                             <button
-                                className="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded"
+                                className="studio-raised hover:studio-raised studio-text px-4 py-2 rounded"
                                 onClick={loadMoreArtists}
                             >
                                 Load More Artists

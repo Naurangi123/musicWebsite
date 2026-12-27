@@ -25,11 +25,11 @@ const socialIconMap = {
 
 function SkeletonCard() {
   return (
-    <div className="animate-pulse rounded-xl bg-gradient-to-tr from-gray-300 via-gray-200 to-gray-300 p-6 shadow-lg">
-      <div className="mx-auto h-36 w-36 rounded-full bg-gray-400 mb-4" />
-      <div className="h-6 w-32 bg-gray-400 rounded mb-2 mx-auto"></div>
-      <div className="h-4 w-20 bg-gray-300 rounded mx-auto"></div>
-      <div className="h-3 w-full bg-gray-300 rounded mt-3 line-clamp-3"></div>
+    <div className="animate-pulse rounded-xl studio-panel    p-6 shadow-lg">
+      <div className="mx-auto h-36 w-36 rounded-full studio-panel mb-4" />
+      <div className="h-6 w-32 studio-panel rounded mb-2 mx-auto"></div>
+      <div className="h-4 w-20 studio-raised rounded mx-auto"></div>
+      <div className="h-3 w-full studio-raised rounded mt-3 line-clamp-3"></div>
     </div>
   );
 }
@@ -73,7 +73,7 @@ export default function Artists() {
 
   if (error)
     return (
-      <p className="text-center text-red-600 mt-6">
+      <p className="text-center studio-error mt-6">
         Error: {error.message || "Failed to load artists"}
       </p>
     );
@@ -81,7 +81,7 @@ export default function Artists() {
   return (
     <>
       <div className="flex justify-center mt-8 mb-6 px-4 sm:px-6">
-        <h1 className="text-4xl font-extrabold text-gray-900">Artists</h1>
+        <h1 className="text-4xl font-extrabold studio-text">Artists</h1>
       </div>
 
       {loading && page === 1 ? (
@@ -97,9 +97,9 @@ export default function Artists() {
               <div
                 key={artist.id}
                 onClick={() => handleClick(artist.id)}
-                className="relative cursor-pointer rounded-xl bg-gradient-to-tr from-purple-300 via-pink-300 to-pink-400 p-6 shadow-lg transition-transform duration-300 hover:scale-[0.97] hover:shadow-2xl"
+                className="relative cursor-pointer rounded-xl studio-panel    p-6 shadow-lg transition-transform duration-300 hover:scale-[0.97] hover:shadow-2xl"
               >
-                <div className="absolute inset-0 bg-black bg-opacity-10 opacity-0 hover:opacity-20 rounded-xl transition-opacity duration-300 pointer-events-none" />
+                <div className="absolute inset-0 studio-ink bg-opacity-10 opacity-0 hover:opacity-20 rounded-xl transition-opacity duration-300 pointer-events-none" />
                 <img
                   src={artist?.image_url}
                   alt={artist.name}
@@ -107,17 +107,17 @@ export default function Artists() {
                   loading="lazy"
                 />
                 <div className="mt-4 text-center">
-                  <h2 className="truncate text-2xl font-semibold text-gray-900">
+                  <h2 className="truncate text-2xl font-semibold studio-text">
                     {artist.name}
                   </h2>
-                  <p className="mt-1 text-gray-700 italic text-sm">
+                  <p className="mt-1 studio-text italic text-sm">
                     {artist.nationality || "Nationality: N/A"}
                   </p>
-                  <p className="mt-2 text-gray-600 text-sm line-clamp-3">
+                  <p className="mt-2 studio-muted text-sm line-clamp-3">
                     {artist.bio || "Biography not available."}
                   </p>
 
-                  <div className="mt-4 flex justify-center space-x-4 text-gray-700">
+                  <div className="mt-4 flex justify-center space-x-4 studio-text">
                     {artist.social_media &&
                       Object.entries(artist.social_media).map(([platform, url]) => {
                         if (!url) return null;
@@ -131,7 +131,7 @@ export default function Artists() {
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             aria-label={platform}
-                            className="transform hover:scale-110 hover:text-green-600 transition"
+                            className="transform hover:scale-110 hover:studio-link transition"
                           >
                             <Icon size={24} />
                           </a>
@@ -145,14 +145,14 @@ export default function Artists() {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label="Website"
-                        className="transform hover:scale-110 hover:text-green-600 transition"
+                        className="transform hover:scale-110 hover:studio-link transition"
                       >
                         <FaGlobe size={24} />
                       </a>
                     )}
                   </div>
 
-                  <p className="mt-4 flex items-center justify-center text-green-600 font-medium text-sm hover:text-green-800">
+                  <p className="mt-4 flex items-center justify-center studio-link font-medium text-sm hover:studio-link">
                     Read More <FaArrowAltCircleRight className="ml-2" />
                   </p>
                 </div>
@@ -164,7 +164,7 @@ export default function Artists() {
             <div className="flex justify-center my-8">
               <button
                 onClick={() => setPage((prev) => prev + 1)}
-                className="px-6 py-2 rounded bg-green-600 text-white hover:bg-green-700 transition"
+                className="px-6 py-2 rounded studio-action studio-text hover:studio-action transition"
               >
                 Load More
               </button>

@@ -53,11 +53,11 @@ export default function Album() {
   };
 
   if (loading) return <Loading />;
-  if (error) return <p className="text-center text-red-600 mt-10">Error: {error.message}</p>;
+  if (error) return <p className="text-center studio-error mt-10">Error: {error.message}</p>;
 
   return (
     <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-      <h1 className="text-4xl font-extrabold text-gray-900 mb-8 text-center">Albums</h1>
+      <h1 className="text-4xl font-extrabold studio-text mb-8 text-center">Albums</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {albums && albums.length > 0 ? (
           albums.map((album) => {
@@ -72,7 +72,7 @@ export default function Album() {
             return (
               <div
                 key={album.id}
-                className="relative group bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer transform transition-transform hover:scale-105"
+                className="relative group studio-panel rounded-xl shadow-lg overflow-hidden cursor-pointer transform transition-transform hover:scale-105"
                 onClick={() => handleClick(album.id)}
               >
                 <img
@@ -81,13 +81,13 @@ export default function Album() {
                   className="w-full h-56 object-cover"
                 />
                 <div className="p-4">
-                  <h2 className="text-lg font-semibold text-gray-900 truncate">{album.name}</h2>
-                  <p className="text-sm text-gray-600 mt-1">Artist: {album.artist.name}</p>
-                  <p className="text-sm flex items-center text-green-600 mt-1">
+                  <h2 className="text-lg font-semibold studio-text truncate">{album.name}</h2>
+                  <p className="text-sm studio-muted mt-1">Artist: {album.artist.name}</p>
+                  <p className="text-sm flex items-center studio-link mt-1">
                     <FaSpotify className="mr-1" /> {album.artist.social_media.spotify}
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">Release Date: {album.release_date}</p>
-                  <p className="text-sm text-gray-400 mt-1">Songs: {album.songs.length}</p>
+                  <p className="text-sm studio-muted mt-1">Release Date: {album.release_date}</p>
+                  <p className="text-sm studio-muted mt-1">Songs: {album.songs.length}</p>
                 </div>
                 {/* Preview Button on hover */}
                 <button
@@ -96,7 +96,7 @@ export default function Album() {
                     e.stopPropagation(); // Prevent navigating when clicking preview
                     openModal(artist);
                   }}
-                  className="absolute top-3 right-3 bg-white bg-opacity-90 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md hover:bg-indigo-600 hover:text-white"
+                  className="absolute top-3 right-3 studio-panel bg-opacity-90 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md hover:studio-action hover:studio-text"
                   aria-label="Preview Artist"
                 >
                   <VscPreview size={20} />
@@ -105,7 +105,7 @@ export default function Album() {
             );
           })
         ) : (
-          <p className='text-center text-red-600 text-xl col-span-full'>No albums found.</p>
+          <p className='text-center studio-error text-xl col-span-full'>No albums found.</p>
         )}
       </div>
 
@@ -119,16 +119,16 @@ const Modal = ({ isOpen, onClose, artist }) => {
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-50 p-4"
+      className="fixed inset-0 studio-ink bg-opacity-70 flex justify-center items-center z-50 p-4"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-xl shadow-xl max-w-md w-full relative"
+        className="studio-panel rounded-xl shadow-xl max-w-md w-full relative"
         onClick={(e) => e.stopPropagation()} // Prevent modal close on click inside
       >
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 transition"
+          className="absolute top-3 right-3 studio-muted hover:studio-text transition"
           aria-label="Close modal"
         >
           <FiX size={24} />
@@ -140,19 +140,19 @@ const Modal = ({ isOpen, onClose, artist }) => {
             className="mx-auto mb-4 w-40 h-40 rounded-full object-cover shadow-lg"
           />
           <h2 className="text-3xl font-bold mb-2">{artist.name}</h2>
-          <p className="text-gray-600 mb-1"><strong>Total Songs:</strong> {artist.songs}</p>
-          <p className="text-gray-600 mb-1">
+          <p className="studio-muted mb-1"><strong>Total Songs:</strong> {artist.songs}</p>
+          <p className="studio-muted mb-1">
             <strong>Spotify:</strong>{' '}
             <a
               href={artist.social_media}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-indigo-600 underline hover:text-indigo-800"
+              className="studio-link underline hover:studio-link"
             >
               Listen on Spotify
             </a>
           </p>
-          <p className="text-gray-600"><strong>Release Date:</strong> {artist.date}</p>
+          <p className="studio-muted"><strong>Release Date:</strong> {artist.date}</p>
         </div>
       </div>
     </div>

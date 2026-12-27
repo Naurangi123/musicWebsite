@@ -286,7 +286,7 @@ export default function Songs() {
       : `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
 
   if (loading) return <Loading />;
-  if (error) return <p className="text-center text-red-500 mt-8 font-semibold">Error: {error.message}</p>;
+  if (error) return <p className="text-center studio-error mt-8 font-semibold">Error: {error.message}</p>;
 
   return (
     <div
@@ -298,10 +298,10 @@ export default function Songs() {
         overflow: 'hidden',
         position: 'relative',
       }}
-      className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black p-8 pb-32 relative">
+      className="min-h-screen studio-panel    p-8 pb-32 relative">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {songs.map((song) => (
-          <div key={song.id} className="bg-gradient-to-r from-orange-600 to-red-900 rounded-lg drop-shadow p-4">
+          <div key={song.id} className="studio-panel   rounded-lg drop-shadow p-4">
             <div className="flex flex-col justify-center items-center cursor-pointer">
               <img
                 className="rounded-lg aspect-square w-64"
@@ -309,15 +309,15 @@ export default function Songs() {
                 alt={song.title}
                 onClick={() => navigate(`/songs/${song.id}`)}
               />
-              <p className="mt-2 font-semibold text-md text-white">{song.title}</p>
-              <p className="font-semibold text-xs text-gray-300">{song.artist.name}</p>
+              <p className="mt-2 font-semibold text-md studio-text">{song.title}</p>
+              <p className="font-semibold text-xs studio-muted">{song.artist.name}</p>
             </div>
             <FlyingIcons active={isPlaying || isHovered} />
             <div className="flex justify-center mt-4">
               {song.audio ? (
                 <button
                   onClick={() => handlePlayPause(song)}
-                  className="aspect-square bg-white flex justify-center items-center rounded-full p-2 shadow-lg"
+                  className="aspect-square studio-panel flex justify-center items-center rounded-full p-2 shadow-lg"
                 >
                   {currentSong?.id === song.id && isPlaying ? (
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#816cfa" viewBox="0 0 24 24">
@@ -330,7 +330,7 @@ export default function Songs() {
                   )}
                 </button>
               ) : (
-                <span className="text-sm text-red-300 mt-2">No Audio</span>
+                <span className="text-sm studio-error mt-2">No Audio</span>
               )}
             </div>
           </div>
@@ -342,12 +342,12 @@ export default function Songs() {
 
       {/* Sticky Playbar */}
       {currentSong && (
-        <div className="fixed bottom-0 left-0 right-0 bg-zinc-900 p-4 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-2xl z-50">
+        <div className="fixed bottom-0 left-0 right-0 studio-panel p-4 studio-text flex flex-col md:flex-row items-center justify-between gap-4 shadow-2xl z-50">
           <div className="flex items-center gap-4">
             <img src={currentSong.song_cover_url} alt={currentSong.title} className="w-12 h-12 rounded" />
             <div>
               <h4 className="text-md font-semibold">{currentSong.title}</h4>
-              <p className="text-xs text-gray-400">{currentSong.artist.name}</p>
+              <p className="text-xs studio-muted">{currentSong.artist.name}</p>
             </div>
           </div>
 
@@ -357,13 +357,13 @@ export default function Songs() {
               min="0"
               max="100"
               value={progress}
-              className="w-full accent-fuchsia-500"
+              className="w-full studio-focus"
               onChange={(e) => {
                 const newTime = (e.target.value / 100) * duration;
                 audioRef.current.currentTime = newTime;
               }}
             />
-            <div className="flex justify-between text-xs text-gray-400">
+            <div className="flex justify-between text-xs studio-muted">
               <span>{formatTime(currentTime)}</span>
               <span>{formatTime(duration)}</span>
             </div>

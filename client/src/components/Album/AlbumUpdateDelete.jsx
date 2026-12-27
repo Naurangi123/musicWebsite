@@ -160,14 +160,14 @@ export default function AlbumUpdateDelete() {
   };
 
   if (loading) return <Loading />;
-  if (error) return <p className="text-center text-red-600 mt-10">{error}</p>;
+  if (error) return <p className="text-center studio-error mt-10">{error}</p>;
 
   return (
     <>
-      <div className="min-h-screen bg-gray-900 flex flex-col items-center py-10 px-4">
+      <div className="min-h-screen studio-panel flex flex-col items-center py-10 px-4">
         <button
           onClick={() => navigate(-1)}
-          className={`self-start mb-6 bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-5 rounded-md shadow-md focus:outline-none focus:ring-2 focus:ring-orange-400 transition transform ${
+          className={`self-start mb-6 studio-action hover:studio-action studio-text font-semibold py-2 px-5 rounded-md shadow-md focus:outline-none focus:ring-2 focus:studio-focus transition transform ${
             buttonClicked ? 'scale-95' : 'scale-100'
           }`}
           aria-label="Go back"
@@ -178,8 +178,8 @@ export default function AlbumUpdateDelete() {
           Back to Albums
         </button>
 
-        <div className="w-full max-w-lg bg-gray-800 rounded-xl shadow-xl p-6">
-          <h1 className="text-center text-cyan-400 text-3xl font-bold mb-6">Album Details</h1>
+        <div className="w-full max-w-lg studio-panel rounded-xl shadow-xl p-6">
+          <h1 className="text-center studio-link text-3xl font-bold mb-6">Album Details</h1>
           {album ? (
             <div className="flex flex-col items-center space-y-6">
               <img
@@ -187,7 +187,7 @@ export default function AlbumUpdateDelete() {
                 src={album.cover_image_url}
                 alt={`${album.name} cover`}
               />
-              <div className="w-full space-y-2 text-gray-100">
+              <div className="w-full space-y-2 studio-text">
                 <h2 className="text-2xl font-semibold truncate">{album.name}</h2>
                 <p><span className="font-semibold">Artist:</span> {album.artist?.name}</p>
                 <p><span className="font-semibold">Total Songs:</span> {album.songs.length}</p>
@@ -197,7 +197,7 @@ export default function AlbumUpdateDelete() {
                 <button
                   onClick={() => handleButtonClick(openCommentModal)}
                   aria-label="Edit Album"
-                  className={`text-cyan-400 hover:text-cyan-600 text-3xl p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400 transition transform ${
+                  className={`studio-link hover:studio-link text-3xl p-2 rounded-md focus:outline-none focus:ring-2 focus:studio-focus transition transform ${
                     buttonClicked ? 'scale-90' : 'scale-100'
                   }`}
                 >
@@ -206,7 +206,7 @@ export default function AlbumUpdateDelete() {
                 <button
                   onClick={() => handleButtonClick(deleteSong)}
                   aria-label="Delete Album"
-                  className={`text-red-600 hover:text-red-800 text-3xl p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600 transition transform ${
+                  className={`studio-error hover:studio-error text-3xl p-2 rounded-md focus:outline-none focus:ring-2 focus:studio-focus transition transform ${
                     buttonClicked ? 'scale-90' : 'scale-100'
                   }`}
                 >
@@ -215,7 +215,7 @@ export default function AlbumUpdateDelete() {
               </div>
             </div>
           ) : (
-            <p className="text-center text-red-400">No Album found!</p>
+            <p className="text-center studio-error">No Album found!</p>
           )}
         </div>
 
@@ -238,7 +238,7 @@ export default function AlbumUpdateDelete() {
 function Modal({ visible, songDetails, handleInputChange, handleUpdateSong, artists, onClose }) {
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 studio-ink bg-opacity-70 flex items-center justify-center z-50 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -246,7 +246,7 @@ function Modal({ visible, songDetails, handleInputChange, handleUpdateSong, arti
       onClick={onClose}
     >
       <div
-        className={`bg-gray-900 rounded-xl shadow-xl max-w-md w-full p-6 relative transform transition-all duration-300 ease-in-out ${
+        className={`studio-panel rounded-xl shadow-xl max-w-md w-full p-6 relative transform transition-all duration-300 ease-in-out ${
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -254,17 +254,17 @@ function Modal({ visible, songDetails, handleInputChange, handleUpdateSong, arti
         <button
           onClick={onClose}
           aria-label="Close update form"
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-200 text-3xl focus:outline-none focus:ring-2 focus:ring-cyan-400 rounded"
+          className="absolute top-4 right-4 studio-muted hover:studio-text text-3xl focus:outline-none focus:ring-2 focus:studio-focus rounded"
         >
           &times;
         </button>
         <h2
           id="modal-title"
-          className="text-2xl font-bold mb-6 text-cyan-400 text-center"
+          className="text-2xl font-bold mb-6 studio-link text-center"
         >
           Update Album
         </h2>
-        <form onSubmit={handleUpdateSong} className="space-y-4 text-gray-300">
+        <form onSubmit={handleUpdateSong} className="space-y-4 studio-muted">
           <div>
             <label htmlFor="name" className="block mb-1 font-semibold">
               Name
@@ -275,7 +275,7 @@ function Modal({ visible, songDetails, handleInputChange, handleUpdateSong, arti
               type="text"
               value={songDetails.name}
               onChange={handleInputChange}
-              className="w-full rounded-md bg-gray-800 p-2 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="w-full rounded-md studio-panel p-2 border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
               required
             />
           </div>
@@ -288,7 +288,7 @@ function Modal({ visible, songDetails, handleInputChange, handleUpdateSong, arti
               name="artist_id"
               value={songDetails.artist_id}
               onChange={handleInputChange}
-              className="w-full rounded-md bg-gray-800 p-2 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="w-full rounded-md studio-panel p-2 border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
               required
             >
               <option value="">Select Artist</option>
@@ -309,7 +309,7 @@ function Modal({ visible, songDetails, handleInputChange, handleUpdateSong, arti
               type="file"
               accept="image/*"
               onChange={handleInputChange}
-              className="w-full rounded-md bg-gray-800 p-2 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="w-full rounded-md studio-panel p-2 border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
             />
           </div>
           <div>
@@ -322,13 +322,13 @@ function Modal({ visible, songDetails, handleInputChange, handleUpdateSong, arti
               type="date"
               value={songDetails.release_date}
               onChange={handleInputChange}
-              className="w-full rounded-md bg-gray-800 p-2 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="w-full rounded-md studio-panel p-2 border studio-line focus:outline-none focus:ring-2 focus:studio-focus"
               required
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400 transition transform active:scale-95"
+            className="w-full studio-action hover:studio-action studio-text font-semibold py-2 rounded-md focus:outline-none focus:ring-2 focus:studio-focus transition transform active:scale-95"
           >
             Submit
           </button>

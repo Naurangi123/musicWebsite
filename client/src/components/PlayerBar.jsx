@@ -7,7 +7,7 @@ export default function PlayerBar() {
   if (!currentTrack) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-background border-t px-6 py-3 flex justify-between items-center z-50">
+    <div className="transport fixed bottom-0 left-0 right-0 bg-background border-t px-6 py-3 flex justify-between items-center z-50">
       <div className="flex items-center gap-3">
         <img src={currentTrack.coverImage} alt="cover" className="w-12 h-12 rounded" />
         <div>
@@ -17,7 +17,7 @@ export default function PlayerBar() {
       </div>
 
       <div className="flex items-center gap-4">
-        <button onClick={togglePlay}>
+        <button aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay}>
           {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6" />}
         </button>
       </div>
@@ -25,7 +25,7 @@ export default function PlayerBar() {
       <div className="flex items-center gap-2">
         <Volume2 className="w-4 h-4" />
         <input
-          type="range"
+          aria-label="Volume" type="range"
           min={0}
           max={1}
           step={0.01}

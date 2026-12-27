@@ -4,7 +4,7 @@ import { apiUrl, mediaUrl } from '../../services/api';
 import { TbPlayerTrackPrevFilled, TbPlayerTrackNextFilled } from "react-icons/tb";
 import { FaPlay, FaPause, FaTrash, FaArrowLeft } from "react-icons/fa";
 import { useEffect, useState, useRef } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -17,6 +17,7 @@ export default function Playlist() {
   const audioRef = useRef(null);
   const navigate = useNavigate();
 
+  const { id } = useParams();
   // Fetch playlists
   useEffect(() => {
     const getPlaylist = async () => {
@@ -30,12 +31,13 @@ export default function Playlist() {
           headers: { Authorization: `Token ${token}` },
         });
         setPlaylists(response.data);
+        setCurrentPlaylistIndex(Math.max(0, response.data.findIndex(item => String(item.id) === id)));
       } catch (error) {
         setError(error);
       }
     };
     getPlaylist();
-  }, [navigate]);
+  }, [navigate, id]);
 
   // Play/pause audio on state change
   useEffect(() => {
@@ -52,13 +54,13 @@ export default function Playlist() {
   }, [playlists, navigate]);
 
   if (error) {
-    return <div className="text-red-400 text-center mt-10">Error: {error.message}</div>;
+    return <div className="studio-error text-center mt-10">Error: {error.message}</div>;
   }
   if (!playlists) return <Loading />;
 
   const currentPlaylist = playlists[currentPlaylistIndex];
   if (!currentPlaylist || !currentPlaylist.songs || currentPlaylist.songs.length === 0) {
-    return <div className="text-center text-gray-400 mt-20">No songs in this playlist.</div>;
+    return <div className="text-center studio-muted mt-20">No songs in this playlist.</div>;
   }
   const currentSong = currentPlaylist.songs[currentSongIndex];
 
@@ -126,7 +128,7 @@ export default function Playlist() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-black text-white relative flex flex-col">
+    <div className="min-h-screen studio-panel    studio-text relative flex flex-col">
       {/* Hero Banner with Blurred Background */}
       <div
         className="relative h-96 w-full overflow-hidden rounded-b-3xl shadow-2xl"
@@ -134,9 +136,7 @@ export default function Playlist() {
           backgroundImage: `url(${currentPlaylist.songs[currentSongIndex]?.song_cover_url || ''})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          filter: 'brightness(0.4)',
-          // eslint-disable-next-line no-dupe-keys
-          filter: 'blur(8px)',
+          filter: 'blur(8px)', opacity: 0.16,
           position: 'absolute',
           top: 0,
           left: 0,
@@ -151,15 +151,15 @@ export default function Playlist() {
         <img
           src={currentPlaylist.songs[currentSongIndex]?.song_cover_url || 'https://via.placeholder.com/300'}
           alt={currentSong.title}
-          className="rounded-3xl shadow-2xl w-56 h-56 object-cover border-4 border-indigo-600"
+          className="rounded-3xl shadow-2xl w-56 h-56 object-cover border-4 studio-line"
         />
         <h1 className="text-4xl font-extrabold drop-shadow-lg">{currentPlaylist.name}</h1>
-        <p className="text-indigo-400 text-lg tracking-wide max-w-xl text-center opacity-90">
+        <p className="studio-link text-lg tracking-wide max-w-xl text-center opacity-90">
           {currentPlaylist.description || "Your personal playlist collection, curated just for you."}
         </p>
         <button
           onClick={() => deletePlaylist(currentPlaylist.id)}
-          className="absolute top-6 right-8 text-red-600 hover:text-red-800 transition-colors duration-300 text-2xl"
+          className="absolute top-6 right-8 studio-error hover:studio-error transition-colors duration-300 text-2xl"
           title="Delete Playlist"
           aria-label="Delete Playlist"
         >
@@ -167,7 +167,7 @@ export default function Playlist() {
         </button>
         <button
           onClick={() => navigate(-1)}
-          className="absolute top-6 left-8 text-gray-300 hover:text-white transition-colors duration-300 text-2xl"
+          className="absolute top-6 left-8 studio-muted hover:studio-text transition-colors duration-300 text-2xl"
           title="Go Back"
           aria-label="Go Back"
         >
@@ -182,7 +182,7 @@ export default function Playlist() {
             key={song.id}
             className={`min-w-[180px] cursor-pointer rounded-2xl shadow-lg overflow-hidden border-2 ${
               index === currentSongIndex
-                ? 'border-indigo-500 scale-105 shadow-indigo-500'
+                ? 'studio-line scale-105 shadow-indigo-500'
                 : 'border-transparent hover:scale-105 hover:shadow-indigo-400 transition-transform duration-300'
             }`}
             onClick={() => setCurrentSongIndex(index)}
@@ -198,11 +198,11 @@ export default function Playlist() {
               alt={song.title}
               className="w-full h-44 object-cover"
             />
-            <div className="p-3 bg-gray-900">
+            <div className="p-3 studio-panel">
               <h3 className="font-semibold text-lg truncate">{song.title}</h3>
-              <p className="text-indigo-400 text-sm truncate">{song.artist?.name}</p>
+              <p className="studio-link text-sm truncate">{song.artist?.name}</p>
               <div
-                className="text-red-500 hover:text-red-700 cursor-pointer mt-1"
+                className="studio-error hover:studio-error cursor-pointer mt-1"
                 title="Delete Song from Playlist"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -221,14 +221,14 @@ export default function Playlist() {
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-        className="fixed bottom-8 left-1/2 transform -translate-x-1/2 w-[90%] max-w-xl bg-black bg-opacity-50 backdrop-blur-md rounded-3xl p-6 flex items-center justify-between shadow-lg shadow-indigo-700/50"
+        className="fixed bottom-8 left-1/2 transform -translate-x-1/2 w-[90%] max-w-xl studio-ink bg-opacity-50 backdrop-blur-md rounded-3xl p-6 flex items-center justify-between shadow-lg shadow-indigo-700/50"
         role="region"
         aria-label="Audio Player Controls"
       >
         <div className="flex items-center space-x-4">
           <button
             onClick={handlePrevious}
-            className="text-indigo-400 hover:text-indigo-600 transition-colors"
+            className="studio-link hover:studio-link transition-colors"
             aria-label="Previous Track"
           >
             <TbPlayerTrackPrevFilled size={34} />
@@ -236,13 +236,13 @@ export default function Playlist() {
           <button
             onClick={handlePlayPause}
             aria-label={isPlaying ? "Pause" : "Play"}
-            className="text-indigo-500 hover:text-indigo-700 transition-colors"
+            className="studio-link hover:studio-link transition-colors"
           >
             {isPlaying ? <FaPause size={40} /> : <FaPlay size={40} />}
           </button>
           <button
             onClick={handleNext}
-            className="text-indigo-400 hover:text-indigo-600 transition-colors"
+            className="studio-link hover:studio-link transition-colors"
             aria-label="Next Track"
           >
             <TbPlayerTrackNextFilled size={34} />
@@ -250,8 +250,8 @@ export default function Playlist() {
         </div>
 
         <div className="flex flex-col ml-6 max-w-xs overflow-hidden">
-          <h2 className="text-white font-bold truncate">{currentSong.title}</h2>
-          <p className="text-indigo-300 truncate">{currentSong.artist?.name}</p>
+          <h2 className="studio-text font-bold truncate">{currentSong.title}</h2>
+          <p className="studio-link truncate">{currentSong.artist?.name}</p>
           <audio
             ref={audioRef}
             src={mediaUrl(currentSong.audio)}

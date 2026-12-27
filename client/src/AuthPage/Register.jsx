@@ -18,15 +18,15 @@ const Register = () => {
       return;
     }
 
-    const formData = new FormData();
-    formData.append('username', username);
-    formData.append('email', email);
-    formData.append('password', password);
-    formData.append('confirmPassword', confirmPassword);
     setError('');
 
     try {
-      const response = await axios.post(`${apiUrl}/account/register/`, formData);
+      const response = await axios.post(`${apiUrl}/account/register/`, {
+        username,
+        email,
+        password,
+        confirmPassword,
+      });
       const { token } = response.data;
       if (token) {
         sessionStorage.setItem('token', token);
@@ -40,49 +40,42 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-900 px-4">
-      <div className="w-full max-w-md bg-zinc-800 p-8 rounded-lg shadow-lg">
-        <h2 className="text-3xl font-bold text-white text-center mb-6">Create an Account</h2>
+    <div className="auth-screen">
+      <div className="auth-panel">
+        <Link className="wordmark" to="/">musicify.</Link>
+        <h2 className="text-3xl font-bold studio-text text-center mb-6">Create your account</h2>
         <form onSubmit={handleRegister} className="flex flex-col gap-4">
-          <input
-            type="text"
-            placeholder="Username"
+          <label>Username<input required autoComplete="username" type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full px-4 py-3 rounded-md bg-zinc-700 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-          />
-          <input
-            type="email"
-            placeholder="Email"
+            className="w-full px-4 py-3 rounded-md studio-raised studio-text studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus"
+          /></label>
+          <label>Email<input required autoComplete="email" type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 rounded-md bg-zinc-700 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-          />
-          <input
-            type="password"
-            placeholder="Password"
+            className="w-full px-4 py-3 rounded-md studio-raised studio-text studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus"
+          /></label>
+          <label>Password<input required autoComplete="new-password" type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-3 rounded-md bg-zinc-700 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-          />
-          <input
-            type="password"
-            placeholder="Confirm Password"
+            className="w-full px-4 py-3 rounded-md studio-raised studio-text studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus"
+          /></label>
+          <label>Confirm Password<input required autoComplete="new-password" type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full px-4 py-3 rounded-md bg-zinc-700 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-          />
+            className="w-full px-4 py-3 rounded-md studio-raised studio-text studio-placeholder focus:outline-none focus:ring-2 focus:studio-focus"
+          /></label>
           <button
             type="submit"
-            className="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-md transition duration-300"
+            className="studio-action hover:studio-action studio-text font-semibold py-3 rounded-md transition duration-300"
           >
             Register
           </button>
-          {error && <p className="text-red-500 text-center">{error}</p>}
+          {error && <p role="alert" className="studio-error text-center">{error}</p>}
         </form>
-        <p className="text-center text-zinc-400 mt-6">
+        <p className="text-center studio-muted mt-6">
           Already have an account?{' '}
-          <Link to="/login" className="text-green-400 hover:underline">
+          <Link to="/login" className="studio-link hover:underline">
             Login
           </Link>
         </p>

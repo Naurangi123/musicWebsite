@@ -138,7 +138,7 @@ export default function PopularSong() {
 
   if (error) {
     return (
-      <div className="text-center text-red-500 mt-20 text-xl">
+      <div className="text-center studio-error mt-20 text-xl">
         Error loading data. Please try again later.
       </div>
     );
@@ -148,8 +148,8 @@ export default function PopularSong() {
     <div
       className={`min-h-screen py-10 px-6 transition-colors duration-500 ${
         theme === "dark"
-          ? "bg-gradient-to-b from-black via-gray-900 to-black text-white"
-          : "bg-gray-100 text-gray-900"
+          ? "studio-panel    studio-text"
+          : "studio-panel studio-text"
       }`}
     >
       <div className="flex justify-end max-w-7xl mx-auto mb-6">
@@ -158,14 +158,14 @@ export default function PopularSong() {
           aria-label="Toggle light/dark theme"
           className={`p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 ${
             theme === "dark"
-              ? "bg-gray-800 hover:bg-gray-700 focus:ring-purple-500"
-              : "bg-white hover:bg-gray-200 focus:ring-purple-600"
+              ? "studio-panel hover:studio-raised focus:studio-focus"
+              : "studio-panel hover:studio-panel focus:studio-focus"
           } transition-colors`}
         >
           {theme === "dark" ? (
-            <FaSun className="text-yellow-400 w-6 h-6" />
+            <FaSun className="studio-link w-6 h-6" />
           ) : (
-            <FaMoon className="text-gray-800 w-6 h-6" />
+            <FaMoon className="studio-text w-6 h-6" />
           )}
         </button>
       </div>
@@ -191,8 +191,8 @@ export default function PopularSong() {
               className={`rounded-xl shadow-xl flex flex-col transition-shadow duration-500 group relative
               ${
                 theme === "dark"
-                  ? "bg-gray-900 hover:shadow-2xl"
-                  : "bg-white hover:shadow-lg"
+                  ? "studio-panel hover:shadow-2xl"
+                  : "studio-panel hover:shadow-lg"
               }
               `}
             >
@@ -208,12 +208,12 @@ export default function PopularSong() {
                   aria-label={
                     isPlaying && isCurrent ? "Pause" : "Play"
                   }
-                  className={`absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+                  className={`absolute inset-0 flex items-center justify-center studio-ink bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
                 >
                   {isPlaying && isCurrent ? (
-                    <FaPause className="text-white text-5xl drop-shadow-lg animate-pulse" />
+                    <FaPause className="studio-text text-5xl drop-shadow-lg animate-pulse" />
                   ) : (
-                    <FaPlay className="text-white text-5xl drop-shadow-lg" />
+                    <FaPlay className="studio-text text-5xl drop-shadow-lg" />
                   )}
                 </button>
 
@@ -222,7 +222,7 @@ export default function PopularSong() {
                     {[...Array(15)].map((_, i) => (
                       <div
                         key={i}
-                        className="bg-purple-500 rounded w-1 h-4 animate-wave"
+                        className="studio-action rounded w-1 h-4 animate-wave"
                         style={{ animationDelay: `${i * 0.1}s` }}
                       />
                     ))}
@@ -248,7 +248,7 @@ export default function PopularSong() {
               <div className="flex flex-col p-5 flex-grow">
                 <h2
                   className={`font-semibold text-lg truncate ${
-                    theme === "dark" ? "text-white" : "text-gray-900"
+                    theme === "dark" ? "studio-text" : "studio-text"
                   }`}
                   title={song.name}
                 >
@@ -257,8 +257,8 @@ export default function PopularSong() {
                 <p
                   className={`mt-1 truncate italic ${
                     theme === "dark"
-                      ? "text-gray-400"
-                      : "text-gray-600"
+                      ? "studio-muted"
+                      : "studio-muted"
                   }`}
                   title={song.artist}
                 >
@@ -267,8 +267,8 @@ export default function PopularSong() {
                 <p
                   className={`mt-1 text-sm truncate ${
                     theme === "dark"
-                      ? "text-gray-500"
-                      : "text-gray-500"
+                      ? "studio-muted"
+                      : "studio-muted"
                   }`}
                   title={song.album}
                 >
@@ -281,7 +281,7 @@ export default function PopularSong() {
                     title="Popularity Score"
                   >
                     <TbChartBarPopular
-                      className="text-purple-500 text-xl"
+                      className="studio-link text-xl"
                       aria-hidden="true"
                     />
                     <span>{Math.floor(song.popularity_score)}</span>
@@ -291,7 +291,7 @@ export default function PopularSong() {
                     title="Streams"
                   >
                     <CiStreamOn
-                      className="text-purple-500 text-xl"
+                      className="studio-link text-xl"
                       aria-hidden="true"
                     />
                     <span>{song.streams.toLocaleString()}</span>
@@ -301,7 +301,7 @@ export default function PopularSong() {
                     title="Downloads"
                   >
                     <FaDownload
-                      className="text-purple-500 text-xl"
+                      className="studio-link text-xl"
                       aria-hidden="true"
                     />
                     <span>{song.downloads.toLocaleString()}</span>
@@ -309,16 +309,16 @@ export default function PopularSong() {
                 </div>
               </div>
 
-            
+
               <div
                 className={`p-4 border-t ${
                   theme === "dark"
-                    ? "border-gray-700"
-                    : "border-gray-300"
+                    ? "studio-line"
+                    : "studio-line"
                 } select-none`}
               >
                 <div
-                  className="w-full h-2 bg-gray-700 rounded cursor-pointer relative"
+                  className="w-full h-2 studio-raised rounded cursor-pointer relative"
                   onClick={onSeek}
                   aria-label="Seek audio track"
                   role="slider"
@@ -352,15 +352,15 @@ export default function PopularSong() {
                   }}
                 >
                   <div
-                    className="h-2 bg-purple-500 rounded transition-all duration-200"
+                    className="h-2 studio-action rounded transition-all duration-200"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
                 <div
                   className={`flex justify-between mt-1 text-xs ${
                     theme === "dark"
-                      ? "text-gray-400"
-                      : "text-gray-600"
+                      ? "studio-muted"
+                      : "studio-muted"
                   }`}
                 >
                   <span>{formatTime(progress)}</span>
@@ -374,8 +374,8 @@ export default function PopularSong() {
                 <div className="mt-3 flex items-center justify-between">
                   <button
                     aria-label="Previous track"
-                    className={`text-xl p-2 rounded-full hover:bg-purple-600 hover:text-white transition-colors ${
-                      theme === "dark" ? "text-purple-400" : "text-purple-600"
+                    className={`text-xl p-2 rounded-full hover:studio-action hover:studio-text transition-colors ${
+                      theme === "dark" ? "studio-link" : "studio-link"
                     }`}
                     onClick={() => {
                       if (currentTrackIndex !== null) {
@@ -393,7 +393,7 @@ export default function PopularSong() {
                     aria-label={
                       isPlaying && isCurrent ? "Pause" : "Play"
                     }
-                    className={`bg-purple-600 hover:bg-purple-700 text-white p-3 rounded-full shadow-lg transition-transform active:scale-95`}
+                    className={`studio-action hover:studio-action studio-text p-3 rounded-full shadow-lg transition-transform active:scale-95`}
                     onClick={() => playPauseSong(index)}
                   >
                     {isPlaying && isCurrent ? (
@@ -405,8 +405,8 @@ export default function PopularSong() {
 
                   <button
                     aria-label="Next track"
-                    className={`text-xl p-2 rounded-full hover:bg-purple-600 hover:text-white transition-colors ${
-                      theme === "dark" ? "text-purple-400" : "text-purple-600"
+                    className={`text-xl p-2 rounded-full hover:studio-action hover:studio-text transition-colors ${
+                      theme === "dark" ? "studio-link" : "studio-link"
                     }`}
                     onClick={() => {
                       if (currentTrackIndex !== null) {
@@ -428,12 +428,12 @@ export default function PopularSong() {
                       step={0.01}
                       value={volume}
                       onChange={onVolumeChange}
-                      className="w-full cursor-pointer accent-purple-600"
+                      className="w-full cursor-pointer studio-focus"
                       aria-label="Volume control"
                     />
                     <span
                       className={`text-sm ${
-                        theme === "dark" ? "text-purple-400" : "text-purple-600"
+                        theme === "dark" ? "studio-link" : "studio-link"
                       }`}
                     >
                       {Math.round(volume * 100)}%
@@ -448,12 +448,12 @@ export default function PopularSong() {
                         : "Like track"
                     }
                     onClick={() => toggleLike(song.song_id)}
-                    className={`ml-3 p-2 rounded-full transition-transform hover:scale-125 focus:outline-none focus:ring-2 focus:ring-purple-500 ${
+                    className={`ml-3 p-2 rounded-full transition-transform hover:scale-125 focus:outline-none focus:ring-2 focus:studio-focus ${
                       likedTracks.has(song.song_id)
-                        ? "text-red-500"
+                        ? "studio-error"
                         : theme === "dark"
-                        ? "text-gray-400 hover:text-red-500"
-                        : "text-gray-600 hover:text-red-500"
+                        ? "studio-muted hover:studio-error"
+                        : "studio-muted hover:studio-error"
                     }`}
                   >
                     {likedTracks.has(song.song_id) ? (

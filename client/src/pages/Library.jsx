@@ -40,13 +40,13 @@ export default function Library() {
             <section>
                 <h2 className="text-2xl font-semibold mb-4">Liked Songs</h2>
                 {!likedSongs ? (
-                    <p className="text-zinc-400">You haven't liked any songs yet.</p>
+                    <p className="studio-muted">You haven't liked any songs yet.</p>
                 ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                         {likedSongs.map((song) => (
                             <div
                                 key={song.id}
-                                className="bg-zinc-800 p-4 rounded-lg hover:bg-zinc-700 cursor-pointer"
+                                className="studio-panel p-4 rounded-lg hover:studio-raised cursor-pointer"
                             >
                                 <img
                                     src={song.song.song_cover_url}
@@ -54,7 +54,7 @@ export default function Library() {
                                     className="w-full h-32 object-cover rounded mb-2"
                                 />
                                 <h3 className="text-base font-semibold">{song.title}</h3>
-                                <p className="text-sm text-zinc-400">{song.song.artist?.name ||"N/A"}</p>
+                                <p className="text-sm studio-muted">{song.song.artist?.name ||"N/A"}</p>
                             </div>
                         ))}
                     </div>
@@ -64,13 +64,13 @@ export default function Library() {
             <section>
                 <h2 className="text-2xl font-semibold mb-4">Your Playlists</h2>
                 {!playlists ? (
-                    <p className="text-zinc-400">No playlists found.</p>
+                    <p className="studio-muted">No playlists found.</p>
                 ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                         {playlists.map((playlist) => (
                             <div
                                 key={playlist.id}
-                                className="bg-zinc-800 p-4 rounded-lg hover:bg-zinc-700 cursor-pointer"
+                                className="studio-panel p-4 rounded-lg hover:studio-raised cursor-pointer"
                             >
                                 <img
                                     src={mediaUrl(playlist.cover_image)}
@@ -78,7 +78,7 @@ export default function Library() {
                                     className="w-full h-32 object-cover rounded mb-2"
                                 />
                                 <h3 className="text-base font-semibold">{playlist.name}</h3>
-                                <p className="text-sm text-zinc-400">
+                                <p className="text-sm studio-muted">
                                     {playlist.songs.length} songs
                                 </p>
                             </div>
