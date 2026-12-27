@@ -2,7 +2,6 @@ from rest_framework import serializers
 from .models import *
 from django.contrib.auth.models import User
 from authApp.serializers import UserProfileSerializer
-from pydub.utils import mediainfo
 
 
 class ArtistSerializer(serializers.ModelSerializer):
@@ -40,22 +39,9 @@ class SongSerializer(serializers.ModelSerializer):
 
     def to_representation(self, instance):
         representation = super().to_representation(instance)
-        audio_file_path = instance.audio.path if instance.audio else None
-        if audio_file_path:
-            try:
-                audio_info = mediainfo(audio_file_path)
-                duration_seconds = float(audio_info['duration'])
-                hours = int(duration_seconds // 3600)
-                minutes = int((duration_seconds % 3600) // 60)
-                seconds = int(duration_seconds % 60)
-                duration_formatted = f"{hours:02}:{minutes:02}:{seconds:02}"
-                representation['duration'] = duration_formatted
-            except Exception as e:
-                representation['duration'] = "00:00:00"
-                print(f"Error retrieving duration: {e}")
-        else:
-            representation['duration'] = "00:00:00"
-
+        minutes, seconds = divmod(int(instance.duration or 0), 60)
+        hours, minutes = divmod(minutes, 60)
+        representation['duration'] = f"{hours:02}:{minutes:02}:{seconds:02}"
         return representation
 
 
