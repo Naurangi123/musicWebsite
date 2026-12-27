@@ -161,9 +161,9 @@ import axios from 'axios';
 import Loading from '../../layouts/Loading';
 import { apiUrl, mediaUrl } from '../../services/api';
 
-const token = sessionStorage.getItem('token');
-
 export default function Songs() {
+  const token = sessionStorage.getItem('token');
+  const [playError, setPlayError] = useState('');
   const dockRef = useDock();
   const [songs, setSongs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -196,7 +196,7 @@ export default function Songs() {
       }
     };
     fetchSongs();
-  }, [navigate]);
+  }, [navigate, token]);
 
   const handlePlayPause = async (song) => {
     const audio = audioRef.current;
@@ -206,17 +206,24 @@ export default function Songs() {
       audio.pause();
       setIsPlaying(false);
     } else {
-      if (currentSong?.id !== song.id) {
-        setCurrentSong(song);
-        if (!song.audio) return;
-        audio.src = mediaUrl(song.audio);
-      }
-
+      setPlayError('');
       try {
+        if (!song.audio) throw new Error('Missing audio');
+        if (audio.error || audio.src !== mediaUrl(song.audio)) {
+          audio.src = mediaUrl(song.audio);
+          audio.load();
+        }
         await audio.play();
         setIsPlaying(true);
         setCurrentSong(song);
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        setIsPlaying(false);
+        setPlayError('This audio file is unavailable or unsupported. Refresh the page or re-upload the track as MP3.');
+        return;
+      }
 
+      try {
         await axios.post(`${apiUrl}/recently-played/`, {
           song_title: song.title,
           artist_name: song.artist.name,
@@ -227,7 +234,7 @@ export default function Songs() {
           },
         });
       } catch (err) {
-        console.error('Audio play error:', err);
+        console.warn('Could not save playback history');
       }
     }
   };
@@ -302,6 +309,7 @@ export default function Songs() {
         position: 'relative',
       }}
       className="min-h-screen studio-panel    p-8 pb-32 relative">
+      {playError && <p role="alert">{playError}</p>}
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {songs.map((song) => (
           <div key={song.id} className="studio-panel   rounded-lg drop-shadow p-4">

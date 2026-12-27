@@ -105,7 +105,40 @@ STATICFILES_DIRS = [BASE_DIR / 'static']  # Development setting
 STATIC_ROOT = BASE_DIR / 'staticfiles'  # Production setting
 
 
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
+if any(os.getenv(key) for key in (
+    "SUPABASE_S3_ENDPOINT", "SUPABASE_S3_REGION",
+    "SUPABASE_S3_ACCESS_KEY_ID", "SUPABASE_S3_SECRET_ACCESS_KEY",
+)):
+    from botocore.config import Config
+    from django.core.exceptions import ImproperlyConfigured
+
+    options = {
+        "endpoint_url": os.getenv("SUPABASE_S3_ENDPOINT"),
+        "region_name": os.getenv("SUPABASE_S3_REGION"),
+        "access_key": os.getenv("SUPABASE_S3_ACCESS_KEY_ID"),
+        "secret_key": os.getenv("SUPABASE_S3_SECRET_ACCESS_KEY"),
+    }
+    if not all(options.values()) or not options["endpoint_url"].startswith("https://"):
+        raise ImproperlyConfigured("Provide all four SUPABASE_S3 settings with an HTTPS endpoint")
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            **options,
+            "bucket_name": "musicify",
+            "file_overwrite": False,
+            "querystring_auth": True,
+            "querystring_expire": 86400,
+            "client_config": Config(
+                signature_version="s3v4", s3={"addressing_style": "path"},
+                request_checksum_calculation="when_required",
+                response_checksum_validation="when_required",
+            ),
+        },
+    }
 
 
 MEDIA_URL = '/media/' 

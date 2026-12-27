@@ -9,6 +9,8 @@ colorama==0.4.6
 cookiecutter==2.6.0
 dj-database-url==2.3.0
 Django==5.1.4
+django-storages[s3]==1.14.6
+boto3>=1.36,<2
 django-browser-reload==1.17.0
 django-cors-headers==4.6.0
 django-tailwind==3.8.0

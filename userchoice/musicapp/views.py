@@ -164,11 +164,12 @@ class SongAPIView(APIView):
                     if audio is None or not hasattr(audio, 'info') or not hasattr(audio.info, 'length'):
                         return Response({"error": "Unsupported or unreadable audio format."}, status=400)
                     duration = round(audio.info.length, 2)  # in seconds
+                    audio_file.seek(0)
                     song = serializer.save(user=request.user, duration=duration)
                     return Response(SongSerializer(song).data, status=status.HTTP_201_CREATED)
 
-                except Exception as e:
-                    return Response({"error": f"Failed to process audio file: {str(e)}"}, status=400)
+                except Exception:
+                    return Response({"error": "Unable to read or store the audio file."}, status=400)
 
             return Response({"error": "No audio file provided."}, status=400)
 
