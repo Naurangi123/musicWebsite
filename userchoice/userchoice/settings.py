@@ -118,7 +118,8 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://music-app-iota-sable.vercel.app"
+    "https://music-app-iota-sable.vercel.app",
+    "https://musicwebsite-55hf.onrender.com"
 ]
 CORS_ALLOWED_ORIGINS += [origin.strip() for origin in os.getenv('EXTRA_CORS_ORIGINS', '').split(',') if origin.strip()]
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if origin.strip()]
