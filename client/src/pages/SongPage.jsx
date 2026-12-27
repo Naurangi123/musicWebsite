@@ -22,7 +22,7 @@ export default function SongPage() {
       const token = sessionStorage.getItem("token");
       if (!token) return;
       try {
-        const response = await axios.get(apiUrl + "/artists", {
+        const response = await axios.get(apiUrl + "/artists/", {
           headers: {
             Authorization: `Token ${token}`,
           },

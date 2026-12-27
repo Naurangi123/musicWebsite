@@ -1,13 +1,16 @@
 import { usePlayer } from "../context/PlayerContext";
 import { Pause, Play, Volume2 } from "lucide-react";
 
+import useDock from '../layouts/useDock';
+
 export default function PlayerBar() {
+  const dockRef = useDock();
   const { currentTrack, isPlaying, togglePlay, volume, setVolume } = usePlayer();
 
   if (!currentTrack) return null;
 
   return (
-    <div className="transport fixed bottom-0 left-0 right-0 bg-background border-t px-6 py-3 flex justify-between items-center z-50">
+    <div ref={dockRef} className="transport fixed bottom-0 left-0 right-0 bg-background border-t px-6 py-3 flex justify-between items-center z-50">
       <div className="flex items-center gap-3">
         <img src={currentTrack.coverImage} alt="cover" className="w-12 h-12 rounded" />
         <div>

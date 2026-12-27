@@ -126,7 +126,7 @@ export default function AlbumUpdateDelete() {
       return;
     }
     try {
-      await axios.delete(`${apiUrl}/albums/delete/${id}/`, {
+      await axios.delete(`${apiUrl}/albums/${id}/`, {
         headers: {
           Authorization: `Token ${token}`,
         },

@@ -200,7 +200,7 @@ export default function Profile() {
                         {playlist.songs.slice(0, 5).map((song) => (
                           <img
                             key={song.id}
-                            src={song.song_cover_url}
+                            src={song.song_cover_url || '/record.svg'}
                             alt={song.title}
                             title={song.title}
                             className="w-12 h-12 rounded-md object-cover"

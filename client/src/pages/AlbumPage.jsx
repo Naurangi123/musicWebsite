@@ -35,7 +35,7 @@ export default function AlbumCreatePage() {
       setLoadingArtists(true);
       const token = sessionStorage.getItem("token");
       try {
-        const response = await axios.get(apiUrl + "artists/", {
+        const response = await axios.get(apiUrl + "/artists/", {
           headers: { Authorization: `Token ${token}` },
         });
         setArtists(response.data);
@@ -85,7 +85,7 @@ export default function AlbumCreatePage() {
     });
 
     try {
-      await axios.post(apiUrl + "albums/create/", formData, {
+      await axios.post(apiUrl + "/albums/", formData, {
         headers: {
           Authorization: `Token ${token}`,
           "Content-Type": "multipart/form-data",

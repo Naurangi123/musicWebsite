@@ -94,7 +94,7 @@ body.dark {
 .covers a:hover strong {text-decoration:underline}
 #root :is(h1,h2,h3) {letter-spacing:-.038em;line-height:1.16;text-wrap:balance}
 #root :is(.shelf h2,.space-y-8>h1,.app-content h2.text-2xl) {font-size:clamp(24px,2.6vw,38px);font-weight:750;margin-bottom:20px}
-#root .sleeve h1 {letter-spacing:-.085em}
+#root .sleeve h1 {letter-spacing:-.045em}
 .studio-panel,.studio-ink {background:var(--panel);color:var(--ink)}
 .studio-raised {background:var(--raised)}
 .studio-text {color:var(--ink)}
@@ -145,7 +145,7 @@ body.dark {
   .app-nav {gap:0;min-width:0}
   .app-nav-link,.app-logout {padding:7px 2px;flex:1;min-width:0;font-size:10px}
   .app-logout {flex:0 0 44px}
-  .app-content {padding-bottom:260px}
+  .app-content {padding-bottom:0}
   .topline {height:72px;gap:16px}
   .topline nav {display:none}
   .topline .wordmark {display:flex;margin-right:auto}
@@ -158,6 +158,47 @@ body.dark {
   .transport input {width:54px}
   .transport>div {gap:5px}
   .app-content :is(.p-8,.p-10,.p-12){padding:16px}
+}
+.app-content {
+  display:flex;
+  flex-direction:column;
+  min-height:100dvh;
+  margin:0 auto;
+  padding-bottom:var(--dock,0px);
+}
+.app-content > div {min-width:0; margin-bottom:40px}
+.app-content > .links {margin-top:auto; flex-wrap:wrap; row-gap:8px}
+.topline {flex-shrink:0}
+.app-shell {min-height:100dvh}
+.app-sidebar {flex-shrink:0}
+.app-content input,.app-content .flex-1 {min-width:0}
+.app-content .studio-panel:has(> audio) {background:#251d38!important;color:white}
+.app-content .studio-panel:has(> audio) .studio-panel {background:#635c75}
+.app-content .studio-panel:has(> audio) .studio-action {background:var(--lime)}
+.app-content .playlist-dock {max-width:min(100%,36rem)}
+.app-content .playlist-dock>div {min-width:0}
+.app-content .playlist-dock>div:first-child {flex-shrink:0}
+.app-content .playlist-dock svg {max-width:9vw}
+.topline {white-space:nowrap}
+.topline .account-chip {flex-shrink:0}
+.app-content .sleeve h1 {font-size:clamp(36px,6vw,100px)}
+@media(max-width:767px){
+  .app-content .studio-panel:has(form) {max-width:100%}
+  .app-content .sleeve h1 {font-size:clamp(31px,9vw,54px)}
+  .sleeve .vinyl {right:-32%}
+  .app-nav-link,.app-logout {white-space:nowrap}
+  .app-content .topline {gap:10px}
+}
+@media(max-width:370px){
+  .topline .wordmark {font-size:21px}
+  .topline .account-chip {padding:0 8px;font-size:12px}
+  .app-nav-link,.app-logout {font-size:9px}
+  .app-content .sleeve h1 {max-width:5em}
+}
+@media(max-width:767px){
+  .app-content {padding-bottom:calc(68px + env(safe-area-inset-bottom) + var(--dock,0px))}
+  .app-sidebar {height:calc(68px + env(safe-area-inset-bottom))}
+  .links {gap:16px;font-size:13px}
 }
 
   

@@ -93,7 +93,7 @@
 //                 <div className="relative">
 //                     <motion.img
 //                         key={song.id}
-//                         src={song.song_cover_url}
+//                         src={song.song_cover_url || '/record.svg'}
 //                         alt={song.title}
 //                         className="w-full aspect-square object-cover rounded-t-3xl shadow-xl"
 //                         initial={{ scale: 0.9, opacity: 0 }}
@@ -262,7 +262,7 @@ export default function AllSongs() {
         const response = await axios.get(apiUrl + "/audio_files/", {
           headers: { Authorization: `Token ${token}` },
         });
-        setSongs(response.data);
+        setSongs(response.data.filter(item => item.audio));
         setLoading(false);
       } catch (error) {
         setError(error.message);
@@ -330,6 +330,7 @@ export default function AllSongs() {
   if (error) return <div className="studio-error text-center mt-4">Error: {error}</div>;
 
   const song = songs[currentSongIndex];
+  if (!song) return <p role="status">No playable songs yet.</p>;
 
   // Background gradient color interpolation
   function interpolateColor(color1, color2, factor) {
@@ -439,7 +440,7 @@ export default function AllSongs() {
         <div className="relative">
           <motion.img
             key={song.id}
-            src={song.song_cover_url}
+            src={song.song_cover_url || '/record.svg'}
             alt={song.title}
             className="w-full aspect-square object-cover rounded-t-3xl shadow-xl"
             initial={{ scale: 0.9, opacity: 0 }}
@@ -461,7 +462,7 @@ export default function AllSongs() {
         {/* Song info */}
         <div className="px-6 py-4 text-center studio-text">
           <h2 className="text-2xl font-bold tracking-wide truncate">{song.title}</h2>
-          <p className="mt-1 studio-muted text-sm">{song.artist || "Unknown Artist"}</p>
+          <p className="mt-1 studio-muted text-sm">{typeof song.artist === 'string' ? song.artist : song.artist?.name || "Unknown Artist"}</p>
         </div>
 
         {/* Audio element */}

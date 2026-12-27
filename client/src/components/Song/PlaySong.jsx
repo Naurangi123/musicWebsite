@@ -20,7 +20,6 @@ import FlyingIcons from "../FlyingIcons";
 import "../../styles/custom.css";
 import axios from "axios";
 
-const token = sessionStorage.getItem('token')
 
 const FloatingNotes = () => (
   <svg
@@ -112,9 +111,11 @@ export default function SongDetail() {
         setLikeCount(likeResponse.data.length);
 
         // Check if current user liked
-        const currentUser = JSON.parse(sessionStorage.getItem("user"));
+        const { data: currentUser } = await axios.get(`${apiUrl}/account/user/`, {
+          headers: { Authorization: `Token ${token}` },
+        });
         const userLiked = likeResponse.data.some(
-          (like) => like.user === currentUser?.id
+          (like) => like.user?.id === currentUser.id
         );
         setLiked(userLiked);
 
@@ -166,6 +167,8 @@ export default function SongDetail() {
         playPromise
           .then(() => {
             setIsPlaying(true);
+            const token = sessionStorage.getItem('token');
+            if (!token) return;
             fetch(`${apiUrl}/recently-played/`, {
               method: 'POST',
               headers: {
@@ -174,8 +177,8 @@ export default function SongDetail() {
               },
               body: JSON.stringify({
                 song_title: song.title,
-                artist_name: song.artist.name,
-                image_url: song.song_cover_url,
+                artist_name: song.artist?.name || '',
+                image_url: song.song_cover_url || '',
               }),
             });
 
@@ -187,6 +190,20 @@ export default function SongDetail() {
     }
   };
 
+
+  const changeTrack = async (offset) => {
+    try {
+      const { data } = await axios.get(apiUrl + '/songs/');
+      const tracks = data.filter(track => track.audio);
+      if (!tracks.length) return;
+      const index = tracks.findIndex(track => track.id === song.id);
+      const next = tracks[(index + offset + tracks.length) % tracks.length];
+      if (next.id === song.id) audioRef.current.currentTime = 0;
+      else navigate('/song/' + next.id + '/play');
+    } catch {
+      setError('Unable to load tracks.');
+    }
+  };
 
   // Seek audio on progress bar click
   const seek = (e) => {
@@ -243,13 +260,7 @@ export default function SongDetail() {
       return;
     }
     try {
-      const response = await axios.get(`${apiUrl}/songs/${id}/like/`, {
-        headers: { Authorization: `Token ${token}` },
-      });
-
-      const alreadyLiked = response.data && response.data.length > 0;
-
-      if (alreadyLiked) {
+      if (liked) {
         await axios.delete(`${apiUrl}/songs/${id}/like/`, {
           headers: { Authorization: `Token ${token}` },
         });
@@ -280,9 +291,10 @@ export default function SongDetail() {
     }
 
     try {
-      const playlistsResponse = await axios.get(`${apiUrl}/playlists`, {
+      const playlistsResponse = await axios.get(`${apiUrl}/playlists/`, {
         headers: { Authorization: `Token ${token}` },
       });
+      if (!playlistsResponse.data.length) return navigate('/createplaylist');
       const playlistId = playlistsResponse.data[0].id;
       await axios.put(
         `${apiUrl}/playlists/${playlistId}/add-song/`,
@@ -348,16 +360,13 @@ export default function SongDetail() {
             <FlyingIcons active={isPlaying || isHovered} />
           <img
             className="w-full max-w-xs rounded-lg shadow-lg"
-            src={
-              song.song_cover_url.startsWith("http")
-                ? song.song_cover_url
-                : `${song.song_cover_url}`
-            }
+            src={mediaUrl(song.song_cover_url) || '/record.svg'}
             alt={`Cover for ${song.title}`}
           />
           <h2 className="mt-6 text-3xl font-bold text-center">{song.title}</h2>
 
-          <audio ref={audioRef} src={mediaUrl(song.audio)} preload="metadata" />
+          <audio ref={audioRef} src={mediaUrl(song.audio) || undefined} preload="metadata" />
+          {!song.audio && <p role="status">Audio unavailable</p>}
 
           <div className="w-full mt-6">
             <div className="flex justify-between text-sm font-mono mb-1">
@@ -400,7 +409,7 @@ export default function SongDetail() {
             <div className="flex justify-center items-center space-x-6 mt-6 relative">
               <button
                 className="p-3 studio-action rounded-full shadow-lg hover:studio-action transition duration-300"
-                title="Previous"
+                onClick={() => changeTrack(-1)} title="Previous"
                 aria-label="Previous song"
               >
                 <TbPlayerTrackPrevFilled size={28} />
@@ -408,6 +417,7 @@ export default function SongDetail() {
 
               <button
                 onClick={togglePlayPause}
+                disabled={!song.audio}
                 className="p-4 studio-action rounded-full shadow-xl hover:studio-action transition duration-300 relative flex justify-center items-center"
                 title={isPlaying ? "Pause" : "Play"}
                 aria-label={isPlaying ? "Pause" : "Play"}
@@ -420,7 +430,7 @@ export default function SongDetail() {
 
               <button
                 className="p-3 studio-action rounded-full shadow-lg hover:studio-action transition duration-300"
-                title="Next"
+                onClick={() => changeTrack(1)} title="Next"
                 aria-label="Next song"
               >
                 <TbPlayerTrackNextFilled size={28} />
@@ -444,7 +454,7 @@ export default function SongDetail() {
                 >
                   <p className="studio-muted text-sm">
                     <span className="font-semibold studio-text">
-                      {comment.user.username}
+                      {comment.user?.username || 'Listener'}
                     </span>
                     : {comment.content}
                   </p>

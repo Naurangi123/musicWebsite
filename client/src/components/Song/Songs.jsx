@@ -154,15 +154,17 @@
 // }
 
 import React, { useEffect, useState, useRef } from 'react';
+import useDock from '../../layouts/useDock';
 import { useNavigate } from 'react-router-dom';
 import FlyingIcons from '../FlyingIcons';
 import axios from 'axios';
 import Loading from '../../layouts/Loading';
-import { apiUrl } from '../../services/api';
+import { apiUrl, mediaUrl } from '../../services/api';
 
 const token = sessionStorage.getItem('token');
 
 export default function Songs() {
+  const dockRef = useDock();
   const [songs, setSongs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -181,7 +183,7 @@ export default function Songs() {
     const fetchSongs = async () => {
       if (!token) return navigate('/login');
       try {
-        const response = await axios.get(`${apiUrl}/songs`, {
+        const response = await axios.get(`${apiUrl}/songs/`, {
           headers: {
             Authorization: `Token ${token}`,
           },
@@ -206,7 +208,8 @@ export default function Songs() {
     } else {
       if (currentSong?.id !== song.id) {
         setCurrentSong(song);
-        audio.src = song.audio.startsWith('http') ? song.audio : `${apiUrl}${song.audio}`;
+        if (!song.audio) return;
+        audio.src = mediaUrl(song.audio);
       }
 
       try {
@@ -217,7 +220,7 @@ export default function Songs() {
         await axios.post(`${apiUrl}/recently-played/`, {
           song_title: song.title,
           artist_name: song.artist.name,
-          image_url: song.song_cover_url,
+          image_url: song.song_cover_url || '',
         }, {
           headers: {
             Authorization: `Token ${token}`,
@@ -255,7 +258,7 @@ export default function Songs() {
       audio.removeEventListener('timeupdate', updateProgress);
       audio.removeEventListener('ended', onEnded);
     };
-  }, []);
+  }, [loading]);
 
   function interpolateColor(color1, color2, factor) {
     const result = color1.slice();
@@ -305,7 +308,7 @@ export default function Songs() {
             <div className="flex flex-col justify-center items-center cursor-pointer">
               <img
                 className="rounded-lg aspect-square w-64"
-                src={song.song_cover_url}
+                src={song.song_cover_url || '/record.svg'}
                 alt={song.title}
                 onClick={() => navigate(`/songs/${song.id}`)}
               />
@@ -342,9 +345,9 @@ export default function Songs() {
 
       {/* Sticky Playbar */}
       {currentSong && (
-        <div className="fixed bottom-0 left-0 right-0 studio-panel p-4 studio-text flex flex-col md:flex-row items-center justify-between gap-4 shadow-2xl z-50">
+        <div ref={dockRef} className="fixed bottom-0 left-0 right-0 studio-panel p-4 studio-text flex flex-col md:flex-row items-center justify-between gap-4 shadow-2xl z-50">
           <div className="flex items-center gap-4">
-            <img src={currentSong.song_cover_url} alt={currentSong.title} className="w-12 h-12 rounded" />
+            <img src={currentSong.song_cover_url || '/record.svg'} alt={currentSong.title} className="w-12 h-12 rounded" />
             <div>
               <h4 className="text-md font-semibold">{currentSong.title}</h4>
               <p className="text-xs studio-muted">{currentSong.artist.name}</p>

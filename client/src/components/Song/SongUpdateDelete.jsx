@@ -32,7 +32,7 @@ export default function SongUpdate() {
     }
     const fetchArtists = async () => {
       try {
-        const response = await axios.get(apiUrl + "/artists", {
+        const response = await axios.get(apiUrl + "/artists/", {
           headers: { Authorization: `Token ${token}` },
         });
         setArtists(response.data);
@@ -356,7 +356,7 @@ export default function SongUpdate() {
                     className="w-full studio-text"
                   />
                   {songDetails.audio && !songDetails.audio.name && (
-                    <p className="studio-muted mt-1 truncate">{song.audio.split("/").pop()}</p>
+                    <p className="studio-muted mt-1 truncate">{song.audio?.split("/").pop() || 'Audio unavailable'}</p>
                   )}
                 </div>
 

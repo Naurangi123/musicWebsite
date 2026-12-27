@@ -23,7 +23,7 @@ export default function Album() {
         return;
       }
       try {
-        const response = await axios.get(apiUrl + '/albums', {
+        const response = await axios.get(apiUrl + '/albums/', {
           headers: {
             Authorization: `Token ${token}`,
           }
@@ -66,7 +66,7 @@ export default function Album() {
               image: album.artist.image_url,
               songs: album.songs.length,
               date: album.release_date,
-              social_media: album.artist.social_media.spotify,
+              social_media: album.artist.social_media?.spotify,
             };
 
             return (
@@ -76,7 +76,7 @@ export default function Album() {
                 onClick={() => handleClick(album.id)}
               >
                 <img
-                  src={album.cover_image_url}
+                  src={album.cover_image_url || '/record.svg'}
                   alt={album.name}
                   className="w-full h-56 object-cover"
                 />
@@ -84,7 +84,7 @@ export default function Album() {
                   <h2 className="text-lg font-semibold studio-text truncate">{album.name}</h2>
                   <p className="text-sm studio-muted mt-1">Artist: {album.artist.name}</p>
                   <p className="text-sm flex items-center studio-link mt-1">
-                    <FaSpotify className="mr-1" /> {album.artist.social_media.spotify}
+                    <FaSpotify className="mr-1" /> {album.artist.social_media?.spotify}
                   </p>
                   <p className="text-sm studio-muted mt-1">Release Date: {album.release_date}</p>
                   <p className="text-sm studio-muted mt-1">Songs: {album.songs.length}</p>

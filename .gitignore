@@ -1,4 +1,6 @@
 /uch
+/.venv-local/
+/userchoice/upload/songs/
 
 node_modules
 .env

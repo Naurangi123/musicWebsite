@@ -108,7 +108,9 @@ const ArtistUpdateDelete = () => {
 
     const handleDelete = async () => {
         try {
-            await axios.delete(`${apiUrl}/artists/${id}/`);
+            await axios.delete(`${apiUrl}/artists/${id}/`, {
+                headers: { Authorization: `Token ${sessionStorage.getItem('token')}` },
+            });
             alert('Artist deleted successfully!');
             setArtist(null);
             closeDeleteModal();
@@ -141,7 +143,7 @@ const ArtistUpdateDelete = () => {
                 <div className="studio-panel rounded-xl shadow-xl p-6 md:flex md:space-x-6 items-center">
                     <div className="flex-shrink-0 mb-6 md:mb-0">
                         <img
-                            src={artist?.image_url ? artist.image_url : artist.image}
+                            src={artist.image_url || artist.image || '/record.svg'}
                             alt={artist.name}
                             className="w-48 h-48 object-cover rounded-full border-4 studio-line shadow-lg"
                             loading="lazy"
@@ -159,7 +161,7 @@ const ArtistUpdateDelete = () => {
                             </p>
 
                             <ul className="flex space-x-4 mt-3">
-                                {Object.entries(artist.social_media).map(([platform, url]) => (
+                                {Object.entries(artist.social_media || {}).map(([platform, url]) => (
                                     <li key={platform}>
                                         <a
                                             href={url}

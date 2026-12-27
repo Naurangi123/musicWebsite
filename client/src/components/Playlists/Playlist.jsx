@@ -8,7 +8,10 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import useDock from '../../layouts/useDock';
+
 export default function Playlist() {
+  const dockRef = useDock();
   const [playlists, setPlaylists] = useState(null);
   const [error, setError] = useState(null);
   const [currentPlaylistIndex, setCurrentPlaylistIndex] = useState(0);
@@ -27,7 +30,7 @@ export default function Playlist() {
         return;
       }
       try {
-        const response = await axios.get(apiUrl + '/playlists', {
+        const response = await axios.get(apiUrl + '/playlists/', {
           headers: { Authorization: `Token ${token}` },
         });
         setPlaylists(response.data);
@@ -92,7 +95,7 @@ export default function Playlist() {
       return;
     }
     try {
-      await axios.delete(`${apiUrl}/playlists/${playlistId}/songs/${songId}`, {
+      await axios.delete(`${apiUrl}/playlists/${playlistId}/songs/${songId}/`, {
         headers: { Authorization: `Token ${token}` },
       });
       alert("Song deleted from playlist");
@@ -116,7 +119,7 @@ export default function Playlist() {
       return;
     }
     try {
-      await axios.delete(`${apiUrl}/playlist/${playlistId}/delete`, {
+      await axios.delete(`${apiUrl}/playlists/${playlistId}/delete/`, {
         headers: { Authorization: `Token ${token}` },
       });
       alert(`Playlist Deleted Successfully 👍`);
@@ -149,7 +152,7 @@ export default function Playlist() {
       {/* Overlay content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-96 px-6 space-y-4">
         <img
-          src={currentPlaylist.songs[currentSongIndex]?.song_cover_url || 'https://via.placeholder.com/300'}
+          src={currentPlaylist.songs[currentSongIndex]?.song_cover_url || '/record.svg'}
           alt={currentSong.title}
           className="rounded-3xl shadow-2xl w-56 h-56 object-cover border-4 studio-line"
         />
@@ -194,7 +197,7 @@ export default function Playlist() {
             onKeyDown={(e) => e.key === 'Enter' && setCurrentSongIndex(index)}
           >
             <img
-              src={song.song_cover_url.startsWith('http') ? song.song_cover_url : song.song_cover_url}
+              src={mediaUrl(song.song_cover_url) || '/record.svg'}
               alt={song.title}
               className="w-full h-44 object-cover"
             />
@@ -221,7 +224,7 @@ export default function Playlist() {
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-        className="fixed bottom-8 left-1/2 transform -translate-x-1/2 w-[90%] max-w-xl studio-ink bg-opacity-50 backdrop-blur-md rounded-3xl p-6 flex items-center justify-between shadow-lg shadow-indigo-700/50"
+        ref={dockRef} className="playlist-dock fixed bottom-0 inset-x-0 mx-auto w-full max-w-xl studio-ink rounded-t-3xl p-4 flex items-center justify-between shadow-lg"
         role="region"
         aria-label="Audio Player Controls"
       >

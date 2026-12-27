@@ -68,7 +68,7 @@ import { Link } from 'react-router-dom';
 //                                 className="bg-zinc-800 rounded-lg p-4 hover:bg-zinc-700 cursor-pointer"
 //                             >
 //                                 <img
-//                                     src={song.song_cover_url}
+//                                     src={song.song_cover_url || '/record.svg'}
 //                                     alt={song.title}
 //                                     className="rounded h-32 w-full object-cover mb-2"
 //                                     onError={(e) => {
@@ -102,7 +102,7 @@ import { Link } from 'react-router-dom';
 //                                 className="bg-zinc-800 rounded-lg p-4 hover:bg-zinc-700 cursor-pointer text-center"
 //                             >
 //                                 <img
-//                                     src={artist.image_url}
+//                                     src={artist.image_url || '/record.svg'}
 //                                     alt={artist.name}
 //                                     className="rounded-full mx-auto mb-2 h-24 w-24 object-cover"
 //                                 />
@@ -213,7 +213,7 @@ export default function Search() {
                         {visibleSongs.map((song) => (
                             <Link to={'/song/'+song.id+'/play'} key={song.id} className="studio-panel rounded-lg p-4 hover:studio-raised cursor-pointer">
                                 <img
-                                    src={song.song_cover_url}
+                                    src={song.song_cover_url || '/record.svg'}
                                     alt={song.title}
                                     className="rounded h-32 w-full object-cover mb-2"
                                     onError={(e) => { e.target.src = 'https://randomuser.me/api/portraits/men/75.jpg' }}
@@ -243,7 +243,7 @@ export default function Search() {
                         {visibleArtists.map((artist) => (
                             <Link to={'/artists/'+artist.id} key={artist.id} className="studio-panel rounded-lg p-4 hover:studio-raised cursor-pointer text-center">
                                 <img
-                                    src={artist.image_url}
+                                    src={artist.image_url || '/record.svg'}
                                     alt={artist.name}
                                     className="rounded-full mx-auto mb-2 h-24 w-24 object-cover"
                                 />
