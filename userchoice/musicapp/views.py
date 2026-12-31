@@ -23,6 +23,7 @@ from .serializers import *
 from .tasks import download_and_convert, search_youtube
 from .utils import save_song_from_file
 from yt_dlp.utils import DownloadError
+from botocore.exceptions import BotoCoreError, ClientError
 import logging
 
 logger = logging.getLogger(__name__)
@@ -58,19 +59,34 @@ class SearchAPIView(APIView):
                 "artists": ArtistSerializer(artists, many=True).data
             }, status=status.HTTP_200_OK)
 
-        # 4. Song not found: trigger background processing
-        # task = download_and_convert.delay(query)
-        
-        song_info = search_youtube(query)
-        print("Song info from YouTube:", song_info)
-        
-        task = download_and_convert(song_info['web_url'], query)
-        print("Task ID:", task)
+        try:
+            song_info = search_youtube(query)
+            task = download_and_convert(song_info['web_url'], query)
+        except DownloadError:
+            logger.warning("External media provider could not complete the request.")
+            return Response({
+                "status": "error",
+                "detail": "The media provider is unavailable for this song.",
+                "songs": [], "artists": []
+            }, status=status.HTTP_502_BAD_GATEWAY)
+        except ValueError:
+            return Response({
+                "status": "not_found", "detail": "No matching song found.",
+                "songs": [], "artists": ArtistSerializer(artists, many=True).data
+            }, status=status.HTTP_404_NOT_FOUND)
         
         if task is None:
             return Response({"status": "error", "detail": "Audio processing failed.",
                              "songs": [], "artists": []}, status=status.HTTP_502_BAD_GATEWAY)
-        song, created = save_song_from_file(song_info, task, request.user, session=request.session)
+        try:
+            song, created = save_song_from_file(song_info, task, request.user, session=request.session)
+        except (OSError, BotoCoreError, ClientError) as error:
+            logger.error("Song storage failed: %s", type(error).__name__)
+            return Response({"status": "error", "detail": "Audio could not be saved.",
+                             "songs": [], "artists": []}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        except ValueError:
+            return Response({"status": "error", "detail": "Song metadata is incomplete.",
+                             "songs": [], "artists": []}, status=status.HTTP_422_UNPROCESSABLE_ENTITY)
         return Response({"status": "success", "source": "import",
                          "songs": SongSerializer([song], many=True).data,
                          "artists": ArtistSerializer(artists, many=True).data})
