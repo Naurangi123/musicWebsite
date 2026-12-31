@@ -24,7 +24,7 @@ from django.db.models import Q
 from .models import *
 from .serializers import *
 from .media import search_youtube
-from .tasks import save_supplied_audio
+from .tasks import save_supplied_audio, search_download_convert_song
 from .utils import save_song_from_file
 from yt_dlp.utils import DownloadError
 from botocore.exceptions import BotoCoreError, ClientError
