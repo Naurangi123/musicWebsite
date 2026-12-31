@@ -112,6 +112,24 @@ export default function Home() {
     };
   }, [home, signed]);
   const q = params.get("q") || "";
+  const searching = pathname === "/search" && !!q.trim();
+  const [searchResult, setSearchResult] = useState(null);
+  const [searchError, setSearchError] = useState(false);
+  useEffect(() => {
+    if (!searching) return;
+    const controller = new AbortController();
+    setSearchResult(null);
+    setSearchError(false);
+    api.get("/search/", { params: { q }, signal: controller.signal })
+      .then(({ data }) => {
+        if (!controller.signal.aborted) setSearchResult({ ...data, query: q });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setSearchError(true);
+      });
+    return () => controller.abort();
+  }, [searching, q, retry]);
+  const currentSearch = searchResult?.query === q ? searchResult : null;
   const catalog = home
     ? [
         ...new Map(
@@ -122,7 +140,7 @@ export default function Home() {
         ).values(),
       ]
     : songs || [];
-  const list = catalog.filter((t) =>
+  const list = searching ? currentSearch?.songs || [] : catalog.filter((t) =>
     [t.title, artistOf(t)].join(" ").toLowerCase().includes(q.toLowerCase()),
   );
   const playable = list.filter((t) => t.audio);
@@ -154,7 +172,7 @@ export default function Home() {
       </button>
     );
   }
-  const artists = [
+  const artists = searching ? currentSearch?.artists || [] : [
     ...new Map(
       list.filter((t) => t.artist?.id).map((t) => [t.artist.id, t.artist]),
     ).values(),
@@ -214,12 +232,16 @@ export default function Home() {
           </div>
         </section>
       )}
-      {failed ? (
+      {searching && searchError ? (
+        <div className="empty" role="alert">Couldn’t search music. <button onClick={() => setRetry(retry + 1)}>Try again</button></div>
+      ) : searching && !currentSearch ? (
+        <div className="empty" role="status">Searching music…</div>
+      ) : !searching && failed ? (
         <div className="empty" role="alert">
           Couldn’t load the catalog.{" "}
           <button onClick={() => setRetry(retry + 1)}>Try again</button>
         </div>
-      ) : !songs ? (
+      ) : !searching && !songs ? (
         <div role="status" className="empty">
           Loading music…
         </div>
@@ -283,7 +305,10 @@ export default function Home() {
               </button>
             )}
           </div>
-          {!list.length && (
+          {searching && currentSearch?.status === "processing" && (
+            <div className="empty" role="status">Your search is being processed.</div>
+          )}
+          {!list.length && (!searching || currentSearch?.status !== "processing") && (
             <div className="empty">
               {q ? "No matches. Try another song or artist." : "No tracks yet."}
             </div>

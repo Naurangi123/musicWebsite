@@ -19,7 +19,7 @@ const Login = ({ loggedInUser }) => {
       const response = await axios.post(`${apiUrl}/account/login/`, {
         username,
         password,
-      });
+      }, { withCredentials: true });
       const token = response.data.token;
       sessionStorage.setItem('token', token);
       loggedInUser(true);

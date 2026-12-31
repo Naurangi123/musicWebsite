@@ -5,6 +5,7 @@ export const mediaUrl = (path) => path ? new URL(path, `${apiUrl}/`).href : '';
 
 const axiosInstance = axios.create({
   baseURL: apiUrl,
+  withCredentials: true,
 });
 
 axiosInstance.interceptors.request.use(

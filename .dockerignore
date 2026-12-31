@@ -4,6 +4,10 @@
 **/__pycache__
 **/*.pyc
 client/build
-uch
+**/.env.*
+**/.venv
+**/venv
+**/*.sqlite3
+userchoice/upload
 userchoice/staticfiles
 .vscode

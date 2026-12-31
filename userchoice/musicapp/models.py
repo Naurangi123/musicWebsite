@@ -10,7 +10,7 @@ class Song(models.Model):
     audio = models.FileField(upload_to='songs/', null=True, blank=True)  
     duration = models.FloatField(null=True, blank=True)
     song_cover_url = models.URLField(max_length=500, blank=True, null=True)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='songs', on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='songs', on_delete=models.CASCADE, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

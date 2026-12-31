@@ -20,12 +20,17 @@ from pydub.utils import mediainfo
 from django.db.models import Q
 from .models import *
 from .serializers import *
+from .tasks import download_and_convert, search_youtube
+from .utils import save_song_from_file
+from yt_dlp.utils import DownloadError
+import logging
 
-
+logger = logging.getLogger(__name__)
 
 class SearchAPIView(APIView):
+
     def get(self, request, format=None):
-        query = request.query_params.get('q', '').strip()
+        query = request.query_params.get("q", "").strip()
 
         if not query:
             return Response(
@@ -33,24 +38,43 @@ class SearchAPIView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # Search Songs
+        # 1. Search existing songs in database
         songs = Song.objects.filter(
             Q(title__icontains=query) |
-            Q(artist__name__icontains=query)  # Assuming 'artist' is a ForeignKey
+            Q(artist__name__icontains=query)
         ).distinct()
 
-        # Search Artists
+        # 2. Search existing artists
         artists = Artist.objects.filter(
-            Q(name__icontains=query)
+            name__icontains=query
         ).distinct()
 
-        song_data = SongSerializer(songs, many=True).data
-        artist_data = ArtistSerializer(artists, many=True).data
+        # 3. If song exists, return database results
+        if songs.exists():
+            return Response({
+                "status": "success",
+                "source": "database",
+                "songs": SongSerializer(songs, many=True).data,
+                "artists": ArtistSerializer(artists, many=True).data
+            }, status=status.HTTP_200_OK)
 
-        return Response({
-            "songs": song_data,
-            "artists": artist_data
-        }, status=status.HTTP_200_OK)
+        # 4. Song not found: trigger background processing
+        # task = download_and_convert.delay(query)
+        
+        song_info = search_youtube(query)
+        print("Song info from YouTube:", song_info)
+        
+        task = download_and_convert(song_info['web_url'], query)
+        print("Task ID:", task)
+        
+        if task is None:
+            return Response({"status": "error", "detail": "Audio processing failed.",
+                             "songs": [], "artists": []}, status=status.HTTP_502_BAD_GATEWAY)
+        song, created = save_song_from_file(song_info, task, request.user, session=request.session)
+        return Response({"status": "success", "source": "import",
+                         "songs": SongSerializer([song], many=True).data,
+                         "artists": ArtistSerializer(artists, many=True).data})
+
     
 class RecentlyPlayedView(APIView):
     permission_classes = [IsAuthenticated]

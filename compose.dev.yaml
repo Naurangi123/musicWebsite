@@ -1,0 +1,25 @@
+services:
+  web:
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    environment:
+      DJANGO_DEBUG: "true"
+    volumes:
+      - ./userchoice:/app
+      - media_data:/app/upload
+      - processing_data:/app/processing
+
+  client:
+    build:
+      target: build
+    command: ["npm", "start"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: "80"
+      CHOKIDAR_USEPOLLING: "true"
+      REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:8000}
+    volumes:
+      - ./client:/app
+      - client_node_modules:/app/node_modules
+
+volumes:
+  client_node_modules:
