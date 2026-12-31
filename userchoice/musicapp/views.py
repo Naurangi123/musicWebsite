@@ -5,9 +5,12 @@ from mutagen import File
 import os
 from rest_framework.exceptions import NotFound, PermissionDenied
 import tempfile
+from pathlib import Path
 from django.utils import timezone
 from datetime import timedelta
 from rest_framework import generics
+from rest_framework import serializers
+from celery.result import AsyncResult
 from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly, AllowAny
 from rest_framework.exceptions import NotFound
 from rest_framework import status
@@ -20,7 +23,8 @@ from pydub.utils import mediainfo
 from django.db.models import Q
 from .models import *
 from .serializers import *
-from .tasks import download_and_convert, search_youtube
+from .media import search_youtube
+from .tasks import save_supplied_audio
 from .utils import save_song_from_file
 from yt_dlp.utils import DownloadError
 from botocore.exceptions import BotoCoreError, ClientError
@@ -28,18 +32,83 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+# class SearchAPIView(APIView):
+
+#     def get(self, request, format=None):
+#         query = request.query_params.get("q", "").strip()
+
+#         if not query:
+#             return Response(
+#                 {"detail": "Query parameter `q` is required."},
+#                 status=status.HTTP_400_BAD_REQUEST
+#             )
+
+#         # 1. Search existing songs in database
+#         songs = Song.objects.filter(
+#             Q(title__icontains=query) |
+#             Q(artist__name__icontains=query)
+#         ).distinct()
+
+#         # 2. Search existing artists
+#         artists = Artist.objects.filter(
+#             name__icontains=query
+#         ).distinct()
+
+#         # 3. If song exists, return database results
+#         if songs.exists():
+#             return Response({
+#                 "status": "success",
+#                 "source": "database",
+#                 "songs": SongSerializer(songs, many=True).data,
+#                 "artists": ArtistSerializer(artists, many=True).data
+#             }, status=status.HTTP_200_OK)
+
+#         try:
+#             song_info = search_youtube(query)
+#             task = download_and_convert(song_info['web_url'], query)
+#         except DownloadError:
+#             logger.warning("External media provider could not complete the request.")
+#             return Response({
+#                 "status": "error",
+#                 "detail": "The media provider is unavailable for this song.",
+#                 "songs": [], "artists": []
+#             }, status=status.HTTP_502_BAD_GATEWAY)
+#         except ValueError:
+#             return Response({
+#                 "status": "not_found", "detail": "No matching song found.",
+#                 "songs": [], "artists": ArtistSerializer(artists, many=True).data
+#             }, status=status.HTTP_404_NOT_FOUND)
+        
+#         if task is None:
+#             return Response({"status": "error", "detail": "Audio processing failed.",
+#                              "songs": [], "artists": []}, status=status.HTTP_502_BAD_GATEWAY)
+#         try:
+#             song, created = save_song_from_file(song_info, task, request.user, session=request.session)
+#         except (OSError, BotoCoreError, ClientError) as error:
+#             logger.error("Song storage failed: %s", type(error).__name__)
+#             return Response({"status": "error", "detail": "Audio could not be saved.",
+#                              "songs": [], "artists": []}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+#         except ValueError:
+#             return Response({"status": "error", "detail": "Song metadata is incomplete.",
+#                              "songs": [], "artists": []}, status=status.HTTP_422_UNPROCESSABLE_ENTITY)
+#         return Response({"status": "success", "source": "import",
+#                          "songs": SongSerializer([song], many=True).data,
+#                          "artists": ArtistSerializer(artists, many=True).data})
+
+
 class SearchAPIView(APIView):
 
     def get(self, request, format=None):
+
         query = request.query_params.get("q", "").strip()
 
         if not query:
             return Response(
                 {"detail": "Query parameter `q` is required."},
-                status=status.HTTP_400_BAD_REQUEST
+                status=status.HTTP_400_BAD_REQUEST,
             )
 
-        # 1. Search existing songs in database
+        # 1. Search existing songs
         songs = Song.objects.filter(
             Q(title__icontains=query) |
             Q(artist__name__icontains=query)
@@ -50,47 +119,80 @@ class SearchAPIView(APIView):
             name__icontains=query
         ).distinct()
 
-        # 3. If song exists, return database results
+        # 3. Return database results if available
         if songs.exists():
-            return Response({
-                "status": "success",
-                "source": "database",
-                "songs": SongSerializer(songs, many=True).data,
-                "artists": ArtistSerializer(artists, many=True).data
-            }, status=status.HTTP_200_OK)
+            return Response(
+                {
+                    "status": "success",
+                    "source": "database",
+                    "songs": SongSerializer(songs, many=True).data,
+                    "artists": ArtistSerializer(artists, many=True).data,
+                },
+                status=status.HTTP_200_OK,
+            )
 
+        # 4. Dispatch background processing
         try:
+            user_id = request.user.pk if request.user.is_authenticated else None
             song_info = search_youtube(query)
-            task = download_and_convert(song_info['web_url'], query)
-        except DownloadError:
-            logger.warning("External media provider could not complete the request.")
-            return Response({
-                "status": "error",
-                "detail": "The media provider is unavailable for this song.",
-                "songs": [], "artists": []
-            }, status=status.HTTP_502_BAD_GATEWAY)
-        except ValueError:
-            return Response({
-                "status": "not_found", "detail": "No matching song found.",
-                "songs": [], "artists": ArtistSerializer(artists, many=True).data
-            }, status=status.HTTP_404_NOT_FOUND)
-        
-        if task is None:
-            return Response({"status": "error", "detail": "Audio processing failed.",
-                             "songs": [], "artists": []}, status=status.HTTP_502_BAD_GATEWAY)
-        try:
-            song, created = save_song_from_file(song_info, task, request.user, session=request.session)
-        except (OSError, BotoCoreError, ClientError) as error:
-            logger.error("Song storage failed: %s", type(error).__name__)
-            return Response({"status": "error", "detail": "Audio could not be saved.",
-                             "songs": [], "artists": []}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
-        except ValueError:
-            return Response({"status": "error", "detail": "Song metadata is incomplete.",
-                             "songs": [], "artists": []}, status=status.HTTP_422_UNPROCESSABLE_ENTITY)
-        return Response({"status": "success", "source": "import",
-                         "songs": SongSerializer([song], many=True).data,
-                         "artists": ArtistSerializer(artists, many=True).data})
+            task = search_download_convert_song.delay(song_info['web_url'], user_id, session_key=request.session.session_key)
 
+        except Exception:
+            logger.exception("Unable to enqueue song processing task.")
+
+            return Response(
+                {
+                    "status": "error",
+                    "detail": "Song processing could not be started.",
+                    "songs": [],
+                    "artists": ArtistSerializer(artists, many=True).data,
+                },
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
+        # 5. Return immediately
+        return Response(
+            {
+                "status": "processing",
+                "task_id": task.id,
+                "message": "Song processing has started.",
+                "songs": [],
+                "artists": ArtistSerializer(
+                    artists, many=True
+                ).data,
+            },
+            status=status.HTTP_202_ACCEPTED,
+        )
+
+class SongTaskStatusAPIView(APIView):
+
+    def get(self, request, task_id, format=None):
+        task = AsyncResult(task_id)
+        if task.state == "PENDING":
+            return Response({
+                "status": "processing",
+                "message": "Task is waiting in the queue.",
+            })
+
+        if task.state == "STARTED":
+            return Response({
+                "status": "processing",
+                "message": "Song is being processed.",
+            })
+
+        if task.state == "SUCCESS":
+            return Response({"status": "completed","result": task.result})
+
+        if task.state == "FAILURE":
+            return Response(
+                {
+                    "status": "failed",
+                    "message": "Song processing failed.",
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        return Response({"status": task.state.lower()})
     
 class RecentlyPlayedView(APIView):
     permission_classes = [IsAuthenticated]
@@ -166,6 +268,46 @@ class BulkCreateSongAPIView(APIView):
             return Response({'message': 'Songs created successfully', 'data': serializer.data}, status=status.HTTP_201_CREATED)
         
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+class SuppliedAudioSerializer(serializers.Serializer):
+    title = serializers.CharField(max_length=200)
+    artist = serializers.CharField(max_length=200)
+    audio = serializers.FileField()
+    genre = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    duration = serializers.FloatField(required=False, min_value=0)
+    song_cover_url = serializers.URLField(required=False, allow_blank=True, max_length=500)
+
+    def validate_audio(self, audio):
+        if Path(audio.name).suffix.lower() not in {'.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac'}:
+            raise serializers.ValidationError('Unsupported audio extension.')
+        return audio
+
+
+class SuppliedAudioImportAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        serializer = SuppliedAudioSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        metadata = dict(serializer.validated_data)
+        audio = metadata.pop('audio')
+        staging = Path(os.environ.get('MUSIC_PROCESSING_ROOT', Path(__file__).resolve().parent.parent / 'processing')) / 'staging'
+        staged_path = None
+        try:
+            staging.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=staging, suffix=Path(audio.name).suffix.lower(), delete=False) as staged:
+                staged_path = Path(staged.name)
+                for chunk in audio.chunks():
+                    staged.write(chunk)
+            task = save_supplied_audio.delay(metadata, str(staged_path), request.user.pk)
+        except Exception as error:
+            if staged_path is not None:
+                staged_path.unlink(missing_ok=True)
+            logger.error('Audio import could not be queued: %s', type(error).__name__)
+            return Response({'detail': 'Audio import could not be queued.'}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        return Response({'status': 'processing', 'task_id': task.id}, status=status.HTTP_202_ACCEPTED)
+
+
 class SongCreateAPIView(generics.CreateAPIView):
     parser_classes = [JSONParser, MultiPartParser, FormParser]
     serializer_class = SongSerializer

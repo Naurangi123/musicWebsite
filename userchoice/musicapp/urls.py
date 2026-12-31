@@ -2,8 +2,10 @@ from django.urls import path
 from .views import *
 
 urlpatterns = [
+    path('songs/import/', SuppliedAudioImportAPIView.as_view(), name='supplied-audio-import'),
     
     path('search/', SearchAPIView.as_view(), name='album-list'),
+    path("tasks/<str:task_id>/",SongTaskStatusAPIView.as_view(),name="song-task-status"),
     path('recently-played/', RecentlyPlayedView.as_view(), name='recently-played'),
     path('playlists/featured/', FeaturedPlaylistsAPIView.as_view(), name='featured-playlists'),
     path('top-album/', TopAlbumsAPIView.as_view(), name='top-album'),

@@ -1,4 +1,10 @@
 services:
+  worker:
+    volumes:
+      - ./userchoice:/app
+      - media_data:/app/upload
+      - processing_data:/app/processing
+
   web:
     command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
     environment:

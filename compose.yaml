@@ -1,4 +1,16 @@
 services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
   db:
     image: postgres:16-alpine
     environment:
@@ -18,12 +30,14 @@ services:
     build:
       context: .
       dockerfile: userchoice/Dockerfile
-    environment:
+    environment: &backend_environment
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-development-key-change-me}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-false}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,web}
       DATABASE_URL: postgres://music:${POSTGRES_PASSWORD:-music_local_password}@db:5432/music_db
       DATABASE_SSL_REQUIRE: "false"
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
       DJANGO_MEDIA_ROOT: /app/upload
       MUSIC_PROCESSING_ROOT: /app/processing
       SUPABASE_S3_ENDPOINT: ${SUPABASE_S3_ENDPOINT:-}
@@ -33,11 +47,38 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     volumes:
       - media_data:/app/upload
       - processing_data:/app/processing
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: userchoice/Dockerfile
+    environment: *backend_environment
+    entrypoint: []
+    command: ["celery", "-A", "userchoice", "worker", "--loglevel=INFO"]
+    depends_on:
+      web:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - media_data:/app/upload
+      - processing_data:/app/processing
     restart: unless-stopped
 
   client:
@@ -56,3 +97,4 @@ volumes:
   postgres_data:
   media_data:
   processing_data:
+  redis_data:
