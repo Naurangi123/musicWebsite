@@ -135,7 +135,7 @@ class SearchAPIView(APIView):
         try:
             user_id = request.user.pk if request.user.is_authenticated else None
             song_info = search_youtube(query)
-            task = search_download_convert_song.delay(song_info['web_url'], user_id, session_key=request.session.session_key)
+            task = search_download_convert_song.delay(song_info['web_url'], user_id)
 
         except Exception:
             logger.exception("Unable to enqueue song processing task.")

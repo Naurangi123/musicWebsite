@@ -82,17 +82,18 @@ def get_ytdlp_options():
         "quiet": True,
         "no_warnings": False,
         "noplaylist": True,
+        "remote_components": ["ejs:github"],
+        "js_runtimes": {
+            "deno": {}
+        },
     }
 
-    # Optional runtime support for yt-dlp's JS challenge handling.
-    options["remote_components"] = ["ejs:github"]
-    options["js_runtimes"] = {"deno": {}}
+    deno_path = os.environ.get("DENO_PATH")
 
-    # Only set this if you have a legitimate, authorized cookie file.
-    cookie_file = os.environ.get("YTDLP_COOKIEFILE")
-
-    if cookie_file and Path(cookie_file).is_file():
-        options["cookiefile"] = cookie_file
+    if deno_path:
+        options["js_runtimes"] = {
+            "deno": {"path": deno_path}
+        }
 
     return options
 
